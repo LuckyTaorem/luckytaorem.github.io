@@ -50,9 +50,10 @@
 </head>
 
 <body>
-  <!-- Ambient Blueprint Grid, Neural Canvas & Real-Cursor Lighting -->
+  <!-- Ambient Blueprint Grid, Liquid Cursor Reveal, Neural + Hyperspace Canvas -->
   <div class="blueprint-grid-bg" aria-hidden="true"></div>
   <div id="cursor-spotlight" aria-hidden="true"></div>
+  <div id="liquid-cursor" aria-hidden="true"></div>
   <canvas id="neural-bg"></canvas>
 
   <!-- Top Scroll Progress Rail & Top Deconstruction Horizon Beam -->
@@ -77,7 +78,9 @@
     </div>
     <div class="hud-meta-row">
       <span class="hud-nodes" id="hud-nodes">0 / 0 ACTIVE</span>
-      <button type="button" id="hud-fx-toggle" class="hud-fx-btn" title="Toggle Build & Teardown FX">FX: ON</button>
+      <button type="button" id="hud-fx-toggle" class="hud-fx-btn" aria-pressed="false" title="Pause or Play Animations">
+        <i class="bi bi-pause-fill"></i> <span>Pause</span>
+      </button>
     </div>
     <div class="hud-bar-track">
       <div class="hud-bar-fill" id="hud-bar-fill"></div>
@@ -87,8 +90,26 @@
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top d-flex align-items-center header-transparent">
     <div class="container d-flex justify-content-between align-items-center">
-      <a href="#hero" class="logo scrollto">
-        <span class="logo-bracket">&lt;</span>Lucky<span class="logo-accent">/&gt;</span>
+      <a href="#hero" class="logo scrollto" aria-label="Taorem Lucky Singh Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="luckyLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f3ff" />
+                <stop offset="55%" stop-color="#7000ff" />
+                <stop offset="100%" stop-color="#ffb727" />
+              </linearGradient>
+            </defs>
+            <polygon class="logo-hex" points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="url(#luckyLogoGrad)" stroke-width="2" fill="rgba(11,13,19,0.55)" />
+            <path d="M14 12V27H26" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle class="logo-node" cx="26" cy="14" r="3" fill="#ffb727" />
+            <path d="M19 19L24.2 15.5" stroke="#00f3ff" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="logo-text-wrap">
+          <span class="logo-name">LUCKY<span class="logo-cursor">_</span></span>
+          <span class="logo-sub">WEB &middot; AI</span>
+        </span>
       </a>
 
       <nav id="navbar" class="navbar">
@@ -516,9 +537,18 @@
           <span>My Project</span>
           <h2>My Project</h2>
           <p>10 featured full-stack, AI, security, and interactive web modules</p>
+          <div class="project-view-bar mt-3">
+            <button type="button" id="toggle-cylinder-btn" class="view-mode-btn">
+              <i class="bi bi-badge-3d-fill"></i> <span>3D Cylinder View</span>
+            </button>
+            <div id="cylinder-controls" class="cylinder-controls d-none">
+              <button type="button" id="cyl-prev" class="cyl-nav-btn" aria-label="Previous Project"><i class="bi bi-chevron-left"></i></button>
+              <button type="button" id="cyl-next" class="cyl-nav-btn" aria-label="Next Project"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
         </div>
 
-        <div class="row g-4">
+        <div id="project-grid-stage" class="row g-4">
           <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
             <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
               <div class="project-thumb"><img src="assets/img/coding-battle.webp" alt="EduBattle Arena coding platform created By Taorem Lucky Singh" loading="lazy"></div>

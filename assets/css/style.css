@@ -103,11 +103,13 @@ canvas#neural-bg {
   width: 100%;
   height: 100%;
   z-index: 0;
-  opacity: 0.52;
+  opacity: 0.62;
   pointer-events: none;
+  transform: translateZ(0);
+  contain: strict;
 }
 
-[data-theme="light"] canvas#neural-bg { opacity: 0.7; }
+[data-theme="light"] canvas#neural-bg { opacity: 0.78; }
 
 #scroll-progress-rail {
   position: fixed;
@@ -169,10 +171,9 @@ body.fx-paused #teardown-horizon {
 
 .laser-line {
   stroke: #00f3ff;
-  stroke-width: 1.25;
+  stroke-width: 1.2;
   stroke-dasharray: 5 5;
   opacity: 0;
-  filter: drop-shadow(0 0 6px currentColor);
 }
 
 .ai-cursor {
@@ -180,19 +181,15 @@ body.fx-paused #teardown-horizon {
   top: 0;
   left: 0;
   opacity: 0;
-  will-change: transform, opacity;
   pointer-events: none;
+  contain: layout style;
 }
 
 .ai-cursor svg {
   display: block;
-  transform: translate(-3px, -2px);
+  transform: translate3d(-3px, -2px, 0);
   transition: transform 0.12s ease;
 }
-
-.cursor-ui svg  { filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.9)); }
-.cursor-css svg { filter: drop-shadow(0 0 10px rgba(255, 183, 39, 0.9)); }
-.cursor-ai svg  { filter: drop-shadow(0 0 10px rgba(112, 0, 255, 0.95)); }
 
 .ai-cursor.clicking svg {
   transform: translate(-3px, -2px) scale(0.76);
@@ -311,32 +308,108 @@ body.fx-paused #teardown-horizon {
 }
 
 /* =========================================================
-   CONSTRUCTION (BOTTOM IN) & DECONSTRUCTION (TOP OUT) STATES
-   Guaranteed 100% visibility in active reading zone!
+   GPU-ONLY CONSTRUCTION & DECONSTRUCTION STATES (60FPS SAFE)
+   Only animates transform + opacity — zero blur/repaint jank!
    ========================================================= */
 .build-node {
   position: relative;
-  will-change: transform, opacity;
   transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease,
-    filter 0.42s ease,
-    border-color 0.4s ease,
-    background-color 0.4s ease,
-    box-shadow 0.4s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease;
 }
 
-/* STATE 1: UNBUILT BLUEPRINT (Only below bottom 88% line) */
+/* STATE 1: UNBUILT BLUEPRINT + SMOOTH 3D FLYTHROUGH (Headings Always Readable) */
 .build-node.state-unbuilt {
-  opacity: 0.45;
-  transform: translateY(24px) scale(0.96);
-  border: 1px dashed rgba(0, 243, 255, 0.55) !important;
-  background: rgba(0, 243, 255, 0.035) !important;
-  box-shadow: none !important;
-  filter: saturate(0.25);
+  opacity: 0.52;
+  transform: perspective(1100px) translate3d(0, 22px, -50px) rotateX(4deg) scale(0.97);
+  outline: 1px dashed rgba(0, 243, 255, 0.38);
+  outline-offset: -1px;
 }
 
-/* Blueprint monospace tag while unbuilt or deconstructing */
+.section-title.build-node.state-unbuilt {
+  opacity: 0.85;
+  transform: translate3d(0, 12px, 0);
+  outline: none;
+}
+
+/* Equal-height, equal-width grid alignment for all static + JS-generated cards */
+#project .row > div,
+#blog-teasers > div,
+#output > div,
+#cert-grid > div {
+  display: flex;
+  align-items: stretch;
+}
+
+#project .icon-box,
+#blog-teasers .card,
+#output .repo-card,
+#cert-grid .cert-card {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#blog-teasers .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+#project .icon-box .description {
+  flex: 1 1 auto;
+}
+
+.intern-col,
+#footer .footer-info,
+#footer .footer-links,
+#footer .footer-social {
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--card-border);
+}
+
+[data-theme="light"] .intern-col {
+  background: #f8fafc;
+}
+
+#footer .footer-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#footer .footer-info,
+#footer .footer-links,
+#footer .footer-social {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: border-color 0.25s ease;
+}
+
+#footer .footer-info:hover,
+#footer .footer-links:hover,
+#footer .footer-social:hover {
+  border-color: rgba(0, 243, 255, 0.35);
+}
+
+@media (max-width: 991px) {
+  #footer .footer-top {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Blueprint / Teardown tag overlay (GPU opacity only) */
 .build-node[data-tag]:not(.resume-item)::before {
   content: attr(data-tag);
   position: absolute;
@@ -346,71 +419,45 @@ body.fx-paused #teardown-horizon {
   font-size: 10px;
   padding: 2px 7px;
   border-radius: 4px;
-  color: #00f3ff;
-  background: rgba(8, 14, 24, 0.9);
-  border: 1px solid rgba(0, 243, 255, 0.45);
+  color: var(--cyan);
+  background: rgba(8, 14, 24, 0.88);
+  border: 1px solid var(--cyan);
   z-index: 25;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transform: translate3d(0, -4px, 0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .build-node.state-unbuilt[data-tag]:not(.resume-item)::before {
-  opacity: 0.95;
-  transform: translateY(0);
+  opacity: 0.9;
+  transform: translate3d(0, 0, 0);
 }
 
-/* Laser Construction Scanline Sweeping Across Element as it Builds */
-.build-node.state-building::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #00f3ff, #ffb727, #7000ff, transparent);
-  box-shadow: 0 0 18px rgba(0, 243, 255, 0.95);
-  z-index: 30;
-  pointer-events: none;
-  animation: buildScanSweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes buildScanSweep {
-  0%   { top: 0%;   opacity: 1; }
-  85%  { top: 96%;  opacity: 0.9; }
-  100% { top: 100%; opacity: 0; }
-}
-
-/* STATE 2: BUILT (Active in viewport — ALWAYS 100% sharp & readable) */
+/* STATE 2: BUILT (100% Sharp, Zero Clipping) */
 .build-node.state-built {
   opacity: 1 !important;
-  transform: translateY(0) scale(1);
-  filter: none !important;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
 }
 
-/* STATE 3: DECONSTRUCTING AT TOP (Only when element is exiting top edge!) */
+/* STATE 3: SMOOTH GENIE SUCTION AT TOP (Never Hides Headings Prematurely) */
 .build-node.state-deconstructing {
   opacity: 0.32;
-  transform: translateY(-18px) scale(0.94) skewX(-1deg);
-  border: 1px dashed rgba(255, 59, 107, 0.72) !important;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 59, 107, 0.055),
-    rgba(255, 59, 107, 0.055) 8px,
-    transparent 8px,
-    transparent 16px
-  ) !important;
-  box-shadow: 0 0 18px rgba(255, 59, 107, 0.22) !important;
-  filter: blur(0.8px) saturate(0.2);
+  transform-origin: top center;
+  transform: perspective(1000px) translate3d(0, -18px, -60px) scaleX(0.88) scaleY(0.92) rotateX(-6deg);
+}
+
+.section-title.build-node.state-deconstructing {
+  opacity: 0.55;
+  transform: translate3d(0, -10px, 0) scale(0.97);
 }
 
 .build-node.state-deconstructing[data-tag]:not(.resume-item)::before {
-  content: "✕ DECONSTRUCTING";
+  content: "✕ TEARDOWN";
   color: var(--danger);
-  border-color: rgba(255, 59, 107, 0.65);
-  opacity: 0.95;
-  transform: translateY(0);
+  border-color: var(--danger);
+  opacity: 0.9;
+  transform: translate3d(0, 0, 0);
 }
 
 /* FX Paused Mode: Force everything clean & built */
@@ -515,26 +562,35 @@ body.fx-paused .build-node::after {
 }
 
 .hud-fx-btn {
-  background: rgba(0, 243, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 243, 255, 0.15);
   color: #00f3ff;
-  border: 1px solid rgba(0, 243, 255, 0.35);
-  border-radius: 5px;
-  padding: 1px 7px;
+  border: 1px solid rgba(0, 243, 255, 0.45);
+  border-radius: 999px;
+  padding: 3px 10px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .hud-fx-btn:hover {
-  background: rgba(0, 243, 255, 0.24);
+  background: rgba(0, 243, 255, 0.28);
+  transform: translateY(-1px);
 }
 
 .hud-fx-btn.off {
-  background: rgba(148, 163, 184, 0.16);
-  color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 183, 39, 0.2);
+  color: var(--gold);
+  border-color: rgba(255, 183, 39, 0.55);
+}
+
+body.fx-paused .hud-dot {
+  animation: none !important;
+  opacity: 0.5;
 }
 
 .hud-bar-track {
@@ -578,17 +634,69 @@ body.fx-paused .build-node::after {
 }
 
 .logo {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
 }
 
-[data-theme="light"] #header.header-scrolled .logo { color: #0f172a; }
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-.logo-bracket { color: var(--cyan); }
-.logo-accent  { color: var(--gold); }
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.07);
+}
+
+.logo-node {
+  animation: hudPulse 2s ease-in-out infinite;
+  transform-origin: 26px 14px;
+}
+
+.logo-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.logo-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #ffffff;
+}
+
+.logo-cursor {
+  color: var(--cyan);
+  animation: blink 1s step-end infinite;
+}
+
+.logo-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 2.2px;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+[data-theme="light"] #header.header-scrolled .logo-name {
+  color: #0f172a;
+}
+
+[data-theme="light"] #header.header-scrolled .logo-hex {
+  fill: rgba(15, 23, 42, 0.88);
+}
+
+@media (max-width: 575px) {
+  .logo-mark svg { width: 30px; height: 30px; }
+  .logo-name { font-size: 0.96rem; }
+  .logo-sub { font-size: 0.56rem; }
+}
 
 .navbar { padding: 0; }
 .navbar ul {
@@ -922,7 +1030,7 @@ body.fx-paused hr.build-hr { transform: scaleX(1) !important; }
   border-radius: 12px;
 }
 
-.section-title span {
+.section-title > span {
   position: absolute;
   top: 24px;
   left: 0;
@@ -1244,8 +1352,7 @@ body.fx-paused .resume .resume-item { --line-scale: 1; }
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
-  contain: layout style;
+  overflow: visible;
 }
 
 .services .icon-box { padding: 20px; text-align: left; }
@@ -1494,18 +1601,24 @@ body.fx-paused .resume .resume-item { --line-scale: 1; }
 }
 .contact .php-email-form { padding: 28px; }
 .contact .form-control {
-  background: var(--form-color);
-  border: 1px solid var(--card-border);
-  color: var(--section-title);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
   border-radius: 10px;
-  padding: 12px 15px;
-  font-size: 0.94rem;
+  padding: 13px 16px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.contact .form-control::placeholder {
+  color: rgba(203, 213, 225, 0.62);
+  opacity: 1;
 }
 .contact .form-control:focus {
-  background: var(--form-color);
-  color: var(--section-title);
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
   border-color: var(--cyan);
-  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.16);
+  outline: none;
 }
 .contact .php-email-form button[type="submit"] {
   background: linear-gradient(135deg, var(--form-button), #f59e0b);
@@ -2028,4 +2141,316 @@ body.fx-paused .resume .resume-item { --line-scale: 1; }
 [data-theme="light"] .contact .php-email-form button[type="submit"],
 [data-theme="light"] .hero-btn-primary {
   color: #ffffff !important;
+}
+
+/* =========================================================
+   LIQUID CURSOR REVEAL, 3D PRODUCT FLIP & CYLINDER CAROUSEL
+   ========================================================= */
+
+/* 1. Soft Borderless Liquid Light Aura (Clean, Modern, No Ugly Ring) */
+#liquid-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+  border: none;
+  background: radial-gradient(
+    circle,
+    rgba(0, 243, 255, 0.16) 0%,
+    rgba(112, 0, 255, 0.07) 42%,
+    transparent 72%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9991;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transform: translate3d(-999px, -999px, 0);
+  transition: width 0.28s ease, height 0.28s ease, opacity 0.28s ease;
+}
+
+#liquid-cursor.expanded {
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 183, 39, 0.18) 0%,
+    rgba(0, 243, 255, 0.08) 45%,
+    transparent 74%
+  );
+}
+
+[data-theme="light"] #liquid-cursor {
+  mix-blend-mode: normal;
+  background: radial-gradient(
+    circle,
+    rgba(2, 132, 199, 0.11) 0%,
+    rgba(109, 40, 217, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+@keyframes liquidMorph {
+  0%, 100% { border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%; }
+  33%      { border-radius: 58% 42% 46% 54% / 55% 50% 50% 45%; }
+  66%      { border-radius: 46% 54% 60% 40% / 42% 58% 42% 58%; }
+}
+
+@media (hover: none) {
+  #liquid-cursor { display: none !important; }
+}
+
+body.fx-paused #liquid-cursor { display: none !important; }
+
+/* 2. Smooth 360° Horizontal Drag-Spin & Layered 3D Depth (Zero Select/Drag/Flicker) */
+.services .icon-box,
+.repo-card,
+.cert-card,
+#blog-teasers .card,
+.internship-card {
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.services .icon-box *,
+.repo-card *,
+.cert-card *,
+#blog-teasers .card *,
+.internship-card * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.services .icon-box.is-3d-dragging,
+.repo-card.is-3d-dragging,
+.cert-card.is-3d-dragging,
+#blog-teasers .card.is-3d-dragging,
+.internship-card.is-3d-dragging {
+  cursor: grabbing;
+  z-index: 30 !important;
+  overflow: visible !important;
+}
+
+/* Keep certificate & blog images cleanly clipped inside rounded card corners at rest */
+.cert-img-wrapper,
+#blog-teasers .card > a {
+  border-radius: 13px 13px 0 0;
+  overflow: hidden;
+}
+
+/* Layered 3D Z-Depth activates smoothly ONLY while actively spinning the card */
+.is-3d-dragging .project-thumb,
+.is-3d-dragging .cert-img-wrapper,
+.is-3d-dragging img,
+.is-3d-dragging .intern-logo-wrap {
+  transform: translateZ(28px);
+}
+
+.is-3d-dragging .title,
+.is-3d-dragging .repo-title,
+.is-3d-dragging .cert-body h5,
+.is-3d-dragging h5,
+.is-3d-dragging .intern-head-info {
+  transform: translateZ(42px);
+}
+
+.is-3d-dragging .description,
+.is-3d-dragging .repo-description,
+.is-3d-dragging .repo-meta,
+.is-3d-dragging .cert-issuer,
+.is-3d-dragging .cert-date,
+.is-3d-dragging p,
+.is-3d-dragging .intern-grid {
+  transform: translateZ(18px);
+}
+
+/* Back face — scaleX(-1) cancels parent rotateY(180deg) so text is ALWAYS upright & crisp */
+.icon-box .card-back-face {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #101624, #1c1338);
+  border: 1px solid rgba(0, 243, 255, 0.4);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transform: scaleX(-1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+[data-theme="light"] .icon-box .card-back-face {
+  background: linear-gradient(145deg, #ffffff, #eef4ff);
+  border-color: rgba(2, 132, 199, 0.4);
+  color: #0f172a;
+}
+
+.icon-box.showing-back .card-back-face {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.icon-box.showing-back > :not(.card-back-face) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Dedicated top clearance on text-header cards so 360° badge never touches icons/titles */
+.repo-card,
+.services .icon-box,
+.internship-card {
+  padding-top: 40px !important;
+}
+
+/* Small 360° Indicator Badge — Zero Overlap Across All Card Types */
+.card-spin-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--cyan);
+  background: rgba(11, 13, 19, 0.82);
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+/* On image-top cards (Certificates & Blogs), dock cleanly in bottom-right footer space */
+.cert-card .card-spin-badge,
+#blog-teasers .card .card-spin-badge {
+  top: auto;
+  bottom: 14px;
+  right: 14px;
+}
+
+[data-theme="light"] .card-spin-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0284c7;
+  border-color: rgba(2, 132, 199, 0.38);
+}
+
+.is-3d-dragging .card-spin-badge {
+  opacity: 0;
+}
+
+/* 3. 3D Cylinder Carousel Mode for Projects */
+.project-view-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.view-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--cyan);
+  background: rgba(0, 243, 255, 0.1);
+  color: var(--cyan);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.view-mode-btn:hover,
+.view-mode-btn.active {
+  background: var(--cyan);
+  color: #0b0d13;
+}
+
+.cylinder-controls {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.cyl-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--surface-solid);
+  color: var(--section-title);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cyl-nav-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+#project-grid-stage.cylinder-mode {
+  display: block !important;
+  position: relative;
+  height: 460px;
+  perspective: 1400px;
+  overflow: hidden;
+  margin: 20px auto 10px;
+  touch-action: pan-y;
+}
+
+#project-grid-stage.cylinder-mode .cylinder-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 290px;
+  height: 390px;
+  margin: -195px 0 0 -145px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#project-grid-stage.cylinder-mode .cylinder-ring > div {
+  position: absolute !important;
+  inset: 0;
+  width: 290px !important;
+  height: 390px !important;
+  max-width: none !important;
+  padding: 0 !important;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  #project-grid-stage.cylinder-mode { height: 420px; perspective: 1000px; }
+  #project-grid-stage.cylinder-mode .cylinder-ring {
+    width: 245px;
+    height: 360px;
+    margin: -180px 0 0 -122px;
+  }
+  #project-grid-stage.cylinder-mode .cylinder-ring > div {
+    width: 245px !important;
+    height: 360px !important;
+  }
 }

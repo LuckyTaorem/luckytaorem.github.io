@@ -163,8 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
         mobileToggle.classList.add("bi-list");
       }
 
-      // Pause heavy mid-flight drag FX during programmatic jump so scroll is 60fps smooth
+      // Pause heavy mid-flight drag FX + trigger Hyperspace Tunnel warp on navbar jump
       window.__isNavScrolling = true;
+      if (typeof window.triggerHyperspace === "function") window.triggerHyperspace(1);
       clearTimeout(navScrollTimer);
 
       const offset = header ? header.offsetHeight : 64;
@@ -200,118 +201,296 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ---------------------------------------------------------
-     4. NEURAL PARTICLE CANVAS (#neural-bg)
+     4. NEURAL PARTICLE CANVAS (#neural-bg) — BATCHED 60FPS + THEME SYNC
      --------------------------------------------------------- */
   const canvas = document.getElementById("neural-bg");
   if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width, height, particles = [];
-    const mouse = { x: null, y: null };
+    const ctx = canvas.getContext("2d", { alpha: true });
+    let width = 0, height = 0, particles = [];
+    const mouse = { x: -9999, y: -9999, active: false };
     let lastScrollY = window.scrollY;
+    let warpVelocity = 0; // Signed momentum: scales with how far/fast user scrolls
+    const fxParticles = []; // Transient integration/disintegration particle pool
 
-    const cfg = {
-      count: window.innerWidth <= 768 ? 22 : 42,
-      size: 2.1,
-      connectDist: 120,
-      connectDistSq: 120 * 120,
-      mouseRadius: 130,
-      speed: 0.38,
-      paletteDark: ["0, 243, 255", "255, 183, 39", "167, 139, 250", "52, 211, 153"],
-      paletteLight: ["2, 132, 199", "109, 40, 217", "217, 119, 6", "5, 150, 105"],
-      lineDark: "0, 243, 255",
-      lineLight: "2, 132, 199"
+    window.triggerHyperspace = function (strength = 1, dir = 1) {
+      if (window.__fxPaused) return;
+      warpVelocity += (dir || 1) * strength * 55;
+      warpVelocity = Math.max(-180, Math.min(180, warpVelocity));
     };
 
-    let cachedLight = document.body.classList.contains("light-mode");
-    const themeObs = new MutationObserver(() => {
-      cachedLight = document.body.classList.contains("light-mode");
-    });
-    themeObs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    // Expose zero-DOM-overhead particle integration & disintegration hook
+    window.emitParticleEffect = function (type, rect, color) {
+      if (!rect || rect.width < 20 || document.hidden) return;
+      const count = isLowEnd ? 12 : 24;
+      const maxPool = isLowEnd ? 70 : 160;
+      if (fxParticles.length > maxPool) fxParticles.splice(0, count);
 
-    const getPalette = () => (cachedLight ? cfg.paletteLight : cfg.paletteDark);
-    const getLineRGB = () => (cachedLight ? cfg.lineLight : cfg.lineDark);
+      const h = Math.min(rect.height, window.innerHeight * 0.75);
+      const topY = Math.max(20, rect.top);
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.baseVx = (Math.random() - 0.5) * cfg.speed;
-        this.baseVy = (Math.random() - 0.5) * cfg.speed;
-        this.vx = this.baseVx;
-        this.vy = this.baseVy;
-        this.size = Math.random() * cfg.size + 1.2;
-        this.ci = Math.floor(Math.random() * 4);
-      }
-      update() {
-        this.vy += (this.baseVy - this.vy) * 0.05;
-        this.x += this.vx;
-        this.y += this.vy;
-        if (this.x < 0 || this.x > width) { this.vx *= -1; this.baseVx *= -1; }
-        if (this.y < 0) this.y += height;
-        if (this.y > height) this.y -= height;
-        if (mouse.x !== null) {
-          const dx = mouse.x - this.x, dy = mouse.y - this.y;
-          const d = Math.hypot(dx, dy);
-          if (d < cfg.mouseRadius && d > 0) {
-            const f = (cfg.mouseRadius - d) / cfg.mouseRadius;
-            this.x -= (dx / d) * f * 1.8;
-            this.y -= (dy / d) * f * 1.8;
-          }
+      for (let i = 0; i < count; i++) {
+        // Pick a point along the card's perimeter
+        const edge = i % 4;
+        let tx = rect.left + Math.random() * rect.width;
+        let ty = topY + Math.random() * h;
+        if (edge === 0) ty = topY;
+        else if (edge === 1) ty = topY + h;
+        else if (edge === 2) tx = rect.left;
+        else tx = rect.left + rect.width;
+
+        if (type === "integrate") {
+          // Spawn outside perimeter and converge INWARD onto card edges
+          const spread = 45 + Math.random() * 55;
+          const angle = Math.atan2(ty - (topY + h / 2), tx - (rect.left + rect.width / 2));
+          fxParticles.push({
+            type: "integrate",
+            x: tx + Math.cos(angle) * spread,
+            y: ty + Math.sin(angle) * spread,
+            tx,
+            ty,
+            r: Math.random() * 2 + 1.2,
+            life: 1,
+            decay: 0.045 + Math.random() * 0.025,
+            color: color || (isLight ? "#0284c7" : "#00f3ff")
+          });
+        } else {
+          // Disintegrate: shatter from card edge & drift UPWARD like glowing embers
+          fxParticles.push({
+            type: "disintegrate",
+            x: tx,
+            y: ty,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: -(1.4 + Math.random() * 2.6),
+            r: Math.random() * 2.2 + 1.2,
+            life: 1,
+            decay: 0.032 + Math.random() * 0.022,
+            color: i % 3 === 0 ? "#ff3b6b" : (isLight ? "#6d28d9" : "#a78bfa")
+          });
         }
       }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${getPalette()[this.ci]}, 0.52)`;
-        ctx.fill();
-      }
-    }
+    };
+
+    const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth <= 768;
+    const cfg = {
+      count: isLowEnd ? 24 : 44,
+      connectDist: isLowEnd ? 105 : 125,
+      connectDistSq: (isLowEnd ? 105 : 125) ** 2,
+      nearDistSq: (isLowEnd ? 60 : 72) ** 2,
+      mouseRadiusSq: 135 * 135,
+      speed: 0.34,
+      darkDots:  ["#00f3ff", "#ffb727", "#a78bfa", "#34d399"],
+      lightDots: ["#0284c7", "#d97706", "#6d28d9", "#059669"],
+      darkLineFar:   "rgba(0, 243, 255, 0.11)",
+      darkLineNear:  "rgba(0, 243, 255, 0.24)",
+      darkMouseLine: "rgba(255, 183, 39, 0.35)",
+      lightLineFar:   "rgba(2, 132, 199, 0.12)",
+      lightLineNear:  "rgba(109, 40, 217, 0.22)",
+      lightMouseLine: "rgba(217, 119, 6, 0.35)"
+    };
+
+    let isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const syncCanvasTheme = () => {
+      isLight = document.documentElement.getAttribute("data-theme") === "light" || document.body.classList.contains("light-mode");
+    };
+    new MutationObserver(syncCanvasTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    new MutationObserver(syncCanvasTheme).observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme"] });
 
     function initCanvas() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      particles = Array.from({ length: cfg.count }, () => new Particle());
+      particles = Array.from({ length: cfg.count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * cfg.speed,
+        vy: (Math.random() - 0.5) * cfg.speed,
+        r: Math.random() * 1.6 + 1.3,
+        ci: i % 4
+      }));
     }
 
-    let lastFrame = 0;
-    function loopCanvas(ts = 0) {
+    function loopCanvas() {
       requestAnimationFrame(loopCanvas);
-      if (document.hidden || ts - lastFrame < 32) return; // Smooth ~30fps cap, zero lag
-      lastFrame = ts;
+      if (document.hidden || window.__fxPaused) return;
 
       ctx.clearRect(0, 0, width, height);
-      const lineRGB = getLineRGB();
-      const lineAlpha = cachedLight ? 0.14 : 0.2;
 
+      // Smooth inertial coasting — decays gradually after scroll stops (no sudden snap!)
+      warpVelocity *= 0.945;
+      if (Math.abs(warpVelocity) < 0.08) warpVelocity = 0;
+
+      const driftY = warpVelocity * 0.085;
+      const dots = isLight ? cfg.lightDots : cfg.darkDots;
+
+      // 1. Update positions (particles glide smoothly upward when scrolling down, downward when scrolling up)
       for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        a.update();
-        a.draw();
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy - driftY;
+
+        if (p.x < 0) { p.x = 0; p.vx = -p.vx; }
+        else if (p.x > width) { p.x = width; p.vx = -p.vx; }
+        if (p.y < 0) p.y += height;
+        else if (p.y > height) p.y -= height;
+
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
           const dSq = dx * dx + dy * dy;
-          if (dSq < cfg.connectDistSq) {
-            const alpha = (1 - Math.sqrt(dSq) / cfg.connectDist) * lineAlpha;
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(${lineRGB}, ${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+          if (dSq < cfg.mouseRadiusSq && dSq > 1) {
+            const push = (1 - dSq / cfg.mouseRadiusSq) * 0.65;
+            p.x -= (dx / 65) * push;
+            p.y -= (dy / 65) * push;
           }
         }
       }
+
+      // 2. Batch ALL far lines into 1 draw call + ALL near lines into 1 draw call
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < cfg.connectDistSq && dSq >= cfg.nearDistSq) {
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+          }
+        }
+      }
+      ctx.strokeStyle = isLight ? cfg.lightLineFar : cfg.darkLineFar;
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < cfg.nearDistSq) {
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+          }
+        }
+      }
+      ctx.strokeStyle = isLight ? cfg.lightLineNear : cfg.darkLineNear;
+      ctx.stroke();
+
+      // 3. Batch mouse-to-dot interactive lines into 1 draw call
+      if (mouse.active && !isLowEnd) {
+        ctx.beginPath();
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          if (dx * dx + dy * dy < cfg.mouseRadiusSq) {
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+          }
+        }
+        ctx.strokeStyle = isLight ? cfg.lightMouseLine : cfg.darkMouseLine;
+        ctx.stroke();
+      }
+
+      // 4. Batch dots by the 4 theme colors (only 4 fill calls total!)
+      ctx.globalAlpha = isLight ? 0.65 : 0.72;
+      for (let c = 0; c < 4; c++) {
+        ctx.fillStyle = dots[c];
+        ctx.beginPath();
+        for (let i = c; i < particles.length; i += 4) {
+          const p = particles[i];
+          ctx.moveTo(p.x + p.r, p.y);
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+
+      // 5. Render transient Integration (converging) & Disintegration (shattering) particles
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const fp = fxParticles[i];
+        fp.life -= fp.decay;
+        if (fp.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+        if (fp.type === "integrate") {
+          fp.x += (fp.tx - fp.x) * 0.22;
+          fp.y += (fp.ty - fp.y) * 0.22;
+        } else {
+          fp.x += fp.vx;
+          fp.y += fp.vy;
+          fp.vy *= 0.97;
+        }
+        ctx.globalAlpha = fp.life * 0.9;
+        ctx.fillStyle = fp.color;
+        ctx.fillRect(fp.x - fp.r * 0.5, fp.y - fp.r * 0.5, fp.r * 1.6, fp.r * 1.6);
+      }
+      // 6. Smooth Tapered Warp Trails (length & opacity scale continuously with scroll distance)
+      const absWarp = Math.abs(warpVelocity);
+      if (absWarp > 0.25) {
+        const strength = Math.min(1, absWarp / 65);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const maxLen = isLowEnd ? 95 : 175;
+        const totalY = Math.max(-maxLen, Math.min(maxLen, warpVelocity * 1.15));
+        const radialScale = strength * (isLowEnd ? 18 : 34);
+        const rgb = isLight ? "2, 132, 199" : "0, 243, 255";
+
+        // 3 tapered segments (bright near dot -> soft mid -> faint fading tip) in 3 batched calls
+        const segments = [
+          { from: 0.0, to: 0.32, alpha: strength * 0.68, width: 1.8 },
+          { from: 0.32, to: 0.68, alpha: strength * 0.34, width: 1.3 },
+          { from: 0.68, to: 1.0,  alpha: strength * 0.13, width: 0.9 }
+        ];
+
+        for (let s = 0; s < segments.length; s++) {
+          const seg = segments[s];
+          ctx.beginPath();
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const dx = p.x - cx;
+            const dy = p.y - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const fullDx = -(dx / dist) * radialScale * 0.45;
+            const fullDy = -(dy / dist) * radialScale * 0.2 + totalY;
+
+            ctx.moveTo(p.x + fullDx * seg.from, p.y + fullDy * seg.from);
+            ctx.lineTo(p.x + fullDx * seg.to,   p.y + fullDy * seg.to);
+          }
+          ctx.strokeStyle = `rgba(${rgb}, ${seg.alpha.toFixed(3)})`;
+          ctx.lineWidth = seg.width;
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
-    window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    window.addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
-    window.addEventListener("scroll", () => {
-      const dy = window.scrollY - lastScrollY;
-      lastScrollY = window.scrollY;
-      particles.forEach((p) => { p.vy -= dy * 0.022; });
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
     }, { passive: true });
-    window.addEventListener("resize", initCanvas);
+    window.addEventListener("mouseleave", () => { mouse.active = false; });
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const dy = y - lastScrollY;
+      lastScrollY = y;
+      if (!window.__fxPaused && dy !== 0) {
+        // Longer/faster scroll builds proportionally longer trails
+        warpVelocity = Math.max(-180, Math.min(180, warpVelocity + dy * 0.26));
+      }
+    }, { passive: true });
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initCanvas, 180);
+    });
 
     initCanvas();
     loopCanvas();
@@ -343,18 +522,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.body.addEventListener("mousemove", (e) => {
+    if (window.__is3DDragging) return;
     const el = e.target.closest(tiltSelector);
-    if (!el || (!el.classList.contains("state-built") && !document.body.classList.contains("fx-paused"))) return;
+    if (!el || el.classList.contains("is-3d-dragging") || el.classList.contains("showing-back")) return;
+    if (parseFloat(el.dataset.rotY || "0") !== 0) return;
+    if (!el.classList.contains("state-built") && !document.body.classList.contains("fx-paused")) return;
     const rect = el.getBoundingClientRect();
-    const rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -8;
-    const ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 8;
+    const rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -6;
+    const ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 6;
     el.style.transition = "none";
-    el.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+    el.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`;
   });
 
   document.body.addEventListener("mouseout", (e) => {
+    if (window.__is3DDragging) return;
     const el = e.target.closest(tiltSelector);
-    if (!el) return;
+    if (!el || el.classList.contains("is-3d-dragging") || el.classList.contains("showing-back")) return;
+    if (parseFloat(el.dataset.rotY || "0") !== 0) return;
     if (e.relatedTarget && el.contains(e.relatedTarget)) return;
     el.style.transition = "";
     el.style.transform = "";
@@ -757,22 +941,21 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 
   /* ---------------------------------------------------------
-     9. 6-CURSOR LIVE DRAG-AND-SNAP CONSTRUCTION & DECONSTRUCTION ENGINE
-        - 6 parallel nameless cursors (Cyan, Gold, Purple, Emerald, Pink, Sky)
-        - Physically drags each card + pixel-matched bounding box & SVG snap lines into its exact slot
-        - Deconstructs elements exiting the top edge with synced teardown boxes
-        - Auto-docks cursors on idle so nothing ever freezes over text
+     9. ZERO-JANK INTERSECTION-OBSERVER BUILD & DECONSTRUCT ENGINE
+        - Off-main-thread IntersectionObserver (zero scroll-loop reflows)
+        - Fast-scroll velocity guard (60fps even on low-end devices)
+        - 6 nameless cursors with smooth GPU-only drag-and-snap
      --------------------------------------------------------- */
   (function initSynthesisEngine() {
     if (typeof gsap === "undefined") return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth <= 768;
     const isMobile = () => window.innerWidth <= 768;
 
     const svgLayer     = document.getElementById("agent-laser-svg");
     const boxesLayer   = document.getElementById("agent-boxes-layer");
     const cursorsLayer = document.getElementById("agent-cursors-layer");
-    const sparkLayer   = document.getElementById("agent-sparks");
     const horizonEl    = document.getElementById("teardown-horizon");
 
     const hudDot      = document.getElementById("hud-dot");
@@ -785,37 +968,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!svgLayer || !boxesLayer || !cursorsLayer) return;
 
-    // 6-Cursor Pool (each has its own synced bounding box + 2 snap guideline beams)
-    const palette = ["#00f3ff", "#ffb727", "#7000ff", "#10b981", "#f43f5e", "#38bdf8"];
+    // 6-Cursor Pool (4 on low-end/mobile for max smoothness)
+    const fullPalette = ["#00f3ff", "#ffb727", "#7000ff", "#10b981", "#f43f5e", "#38bdf8"];
+    const palette = isLowEnd ? fullPalette.slice(0, 4) : fullPalette;
     const SVG_NS = "http://www.w3.org/2000/svg";
 
     const agents = palette.map((color, idx) => {
-      // Nameless Glowing Cursor
       const cursorEl = document.createElement("div");
       cursorEl.className = "ai-cursor";
       cursorEl.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 0 9px ${color});">
-          <path d="M4 2L20 11.2L12.6 13.4L9.4 21L4 2Z" fill="${color}" stroke="#081018" stroke-width="1.6" stroke-linejoin="round" />
+        <svg width="19" height="22" viewBox="0 0 18 22" fill="none">
+          <path d="M1.5 1.5L16.2 10.6L9.4 12.1L6.1 19.2L1.5 1.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" />
         </svg>
-        <span class="cursor-pulse" style="border:2px solid ${color};box-shadow:0 0 12px ${color};"></span>
+        <span class="cursor-pulse" style="border:1.5px solid ${color};"></span>
       `;
       cursorsLayer.appendChild(cursorEl);
 
-      // Synced Bounding Box for this Cursor
       const boxEl = document.createElement("div");
       boxEl.className = "agent-bbox";
       boxEl.style.borderColor = color;
-      boxEl.style.boxShadow = `0 0 18px ${color}44, inset 0 0 10px ${color}18`;
+      boxEl.style.boxShadow = "none";
       boxEl.innerHTML = `
-        <span class="bbox-handle tl" style="background:${color};box-shadow:0 0 7px ${color};"></span>
-        <span class="bbox-handle tr" style="background:${color};box-shadow:0 0 7px ${color};"></span>
-        <span class="bbox-handle bl" style="background:${color};box-shadow:0 0 7px ${color};"></span>
-        <span class="bbox-handle br" style="background:${color};box-shadow:0 0 7px ${color};"></span>
-        <span class="bbox-dim" style="color:${color};border-color:${color}88;">0×0</span>
+        <span class="bbox-handle tl" style="background:${color};"></span>
+        <span class="bbox-handle tr" style="background:${color};"></span>
+        <span class="bbox-handle bl" style="background:${color};"></span>
+        <span class="bbox-handle br" style="background:${color};"></span>
+        <span class="bbox-dim" style="color:${color};border-color:${color};">0×0</span>
       `;
       boxesLayer.appendChild(boxEl);
 
-      // 2 Synced SVG Snap Guidelines (Horizontal + Vertical alignment rulers)
       const hLine = document.createElementNS(SVG_NS, "line");
       const vLine = document.createElementNS(SVG_NS, "line");
       [hLine, vLine].forEach((ln) => {
@@ -824,11 +1005,10 @@ document.addEventListener("DOMContentLoaded", () => {
         svgLayer.appendChild(ln);
       });
 
-      gsap.set(cursorEl, { x: (idx + 1) * (window.innerWidth / 7), y: window.innerHeight * 0.78, opacity: 0 });
-      gsap.set(boxEl, { opacity: 0 });
+      gsap.set(cursorEl, { x: (idx + 1) * 90, y: 120, opacity: 0, force3D: true });
+      gsap.set(boxEl, { opacity: 0, force3D: true });
 
       return {
-        idx,
         color,
         cursorEl,
         boxEl,
@@ -842,24 +1022,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let fxEnabled = !reducedMotion;
     let prevScrollY = window.scrollY;
+    let scrollVelocity = 0;
     let scrollDir = "down";
-    let rafPending = false;
     let horizonTimer = null;
+    let hudRaf = false;
     let rrIndex = 0;
 
     function getFreeAgent() {
       const free = agents.find((a) => !a.busy);
       if (free) return free;
-      const pick = agents[rrIndex % agents.length];
-      rrIndex++;
-      return pick;
+      return agents[rrIndex++ % agents.length];
     }
 
     function hideAgent(agent) {
       agent.busy = false;
-      gsap.to(agent.cursorEl, { opacity: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" });
-      gsap.to(agent.boxEl, { opacity: 0, duration: 0.3, overwrite: "auto" });
-      gsap.to([agent.hLine, agent.vLine], { opacity: 0, duration: 0.25, overwrite: "auto" });
+      agent.targetEl = null;
+      gsap.to(agent.cursorEl, { opacity: 0, duration: 0.28, overwrite: "auto" });
+      gsap.to(agent.boxEl, { opacity: 0, duration: 0.2, overwrite: "auto" });
+      gsap.to([agent.hLine, agent.vLine], { opacity: 0, duration: 0.2, overwrite: "auto" });
     }
 
     function parkAllIdle() {
@@ -869,146 +1049,196 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    function emitSparks(x, y, color, count = 5) {
-      if (!fxEnabled || !sparkLayer || isMobile()) return;
-      for (let i = 0; i < count; i++) {
-        const s = document.createElement("span");
-        s.className = "agent-spark";
-        s.style.background = color;
-        s.style.boxShadow = `0 0 8px ${color}`;
-        sparkLayer.appendChild(s);
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-        const dist = 14 + Math.random() * 24;
-        gsap.fromTo(s,
-          { x, y, opacity: 1, scale: 1 },
-          {
-            x: x + Math.cos(angle) * dist,
-            y: y + Math.sin(angle) * dist,
-            opacity: 0,
-            scale: 0.2,
-            duration: 0.38,
-            ease: "power2.out",
-            onComplete: () => s.remove()
+    // Track real user pointer so AI cursors dodge out of your way when you hover nearby
+    const realMouse = { x: -999, y: -999 };
+    window.addEventListener("mousemove", (e) => {
+      realMouse.x = e.clientX;
+      realMouse.y = e.clientY;
+    }, { passive: true });
+
+    // Screen-Wide Takeover Patrol: cursors roam across ALL visible elements to align, resize & polish
+    const actions = ["ALIGN ✓", "GRID OK", "STYLE ✓", "SYNC ✓", "OPTIMIZE"];
+    let patrolIndex = 0;
+
+    function runScreenTakeoverStep() {
+      if (!fxEnabled || document.hidden || window.__isNavScrolling || scrollVelocity > 55) return;
+
+      // Gather all currently visible elements across the entire viewport (including hero & center cards)
+      const candidates = [...activeNodesSet].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 40 && r.height > 28 && r.top > 68 && r.bottom < window.innerHeight - 24;
+      });
+      if (!candidates.length) return;
+
+      // Pick a free cursor and assign it a visible element nobody else is currently working on
+      const freeAgents = agents.filter((a) => !a.busy);
+      if (!freeAgents.length) return;
+
+      const agent = freeAgents[patrolIndex % freeAgents.length];
+      patrolIndex++;
+
+      const occupied = new Set(agents.map((a) => a.targetEl).filter(Boolean));
+      const available = candidates.filter((el) => !occupied.has(el));
+      const target = (available.length ? available : candidates)[Math.floor(Math.random() * (available.length || candidates.length))];
+      if (!target) return;
+
+      const r = target.getBoundingClientRect();
+      // Pick one of the 4 corners or edges so cursors work across the whole screen
+      const corner = patrolIndex % 4;
+      let destX = corner === 0 ? r.left + 12 : corner === 1 ? r.right - 14 : corner === 2 ? r.right - 14 : r.left + 12;
+      let destY = corner < 2 ? r.top + 12 : r.bottom - 14;
+      destX = Math.max(14, Math.min(window.innerWidth - 26, destX));
+      destY = Math.max(68, Math.min(window.innerHeight - 30, destY));
+
+      // Dodge if too close to the user's real cursor
+      if (Math.hypot(destX - realMouse.x, destY - realMouse.y) < 95) return;
+
+      agent.busy = true;
+      agent.targetEl = target;
+      const col = document.body.classList.contains("light-mode") && agent.color === "#00f3ff" ? "#0284c7" : agent.color;
+
+      gsap.to(agent.cursorEl, {
+        x: destX,
+        y: destY,
+        opacity: 0.95,
+        duration: isLowEnd ? 0.52 : 0.62,
+        ease: "power2.inOut",
+        force3D: true,
+        overwrite: "auto",
+        onComplete: () => {
+          if (!fxEnabled || !agent.targetEl) { agent.busy = false; return; }
+          const nr = target.getBoundingClientRect();
+          if (nr.top > window.innerHeight || nr.bottom < 0) {
+            agent.busy = false;
+            agent.targetEl = null;
+            return;
           }
-        );
-      }
+
+          // Click & flash exact-fit bounding box + subtle micro-nudge snap
+          agent.cursorEl.classList.add("clicking");
+          setTimeout(() => agent.cursorEl.classList.remove("clicking"), 160);
+
+          agent.boxEl.style.borderColor = col;
+          if (agent.dimEl) {
+            agent.dimEl.textContent = actions[patrolIndex % actions.length];
+            agent.dimEl.style.color = col;
+          }
+          gsap.fromTo(agent.boxEl,
+            { x: nr.left, y: nr.top, width: target.offsetWidth || nr.width, height: target.offsetHeight || nr.height, opacity: 0.78, force3D: true },
+            { opacity: 0, duration: 0.42, delay: 0.16, ease: "power2.out" }
+          );
+
+          if (!isLowEnd) {
+            agent.hLine.setAttribute("x1", 0);
+            agent.hLine.setAttribute("y1", nr.top);
+            agent.hLine.setAttribute("x2", window.innerWidth);
+            agent.hLine.setAttribute("y2", nr.top);
+            agent.hLine.style.stroke = col;
+            gsap.fromTo(agent.hLine, { opacity: 0.32 }, { opacity: 0, duration: 0.4 });
+          }
+
+          setTimeout(() => {
+            agent.busy = false;
+            agent.targetEl = null;
+          }, 260);
+        }
+      });
     }
 
-    // Syncs bounding box, alignment guidelines, and cursor tip to the element's LIVE rect
-    function syncOverlayToElement(agent, el, labelOverride = null, isTeardown = false) {
-      const r = el.getBoundingClientRect();
-      const boxH = Math.min(r.height, window.innerHeight * 0.82);
-      const boxY = Math.max(4, r.top);
-      const boxColor = isTeardown ? "#ff3b6b" : agent.color;
+    // Dispatch screen-wide cursor takeover continuously (staggered, ultra-lightweight)
+    setInterval(runScreenTakeoverStep, isLowEnd ? 850 : 480);
 
-      agent.boxEl.style.borderColor = boxColor;
-      agent.boxEl.style.boxShadow = `0 0 18px ${boxColor}44, inset 0 0 10px ${boxColor}18`;
-      gsap.set(agent.boxEl, { x: r.left, y: boxY, width: Math.max(24, r.width), height: Math.max(24, boxH), opacity: 0.92 });
-
-      if (agent.dimEl) {
-        agent.dimEl.textContent = labelOverride || `${Math.round(r.width)}×${Math.round(r.height)}px`;
-        agent.dimEl.style.color = boxColor;
-      }
-
-      // Position cursor tip right on the grab corner of the moving element
-      const grabX = Math.max(12, Math.min(window.innerWidth - 26, r.left + (isTeardown ? r.width * 0.5 : 14)));
-      const grabY = Math.max(66, Math.min(window.innerHeight - 30, boxY + (isTeardown ? Math.min(boxH - 8, 40) : 14)));
-      gsap.set(agent.cursorEl, { x: grabX, y: grabY, opacity: 1 });
-
-      // Pixel-matched horizontal & vertical CAD snap guidelines
-      agent.hLine.setAttribute("x1", 0);
-      agent.hLine.setAttribute("y1", boxY);
-      agent.hLine.setAttribute("x2", window.innerWidth);
-      agent.hLine.setAttribute("y2", boxY);
-      agent.hLine.style.stroke = boxColor;
-
-      agent.vLine.setAttribute("x1", r.left);
-      agent.vLine.setAttribute("y1", 0);
-      agent.vLine.setAttribute("x2", r.left);
-      agent.vLine.setAttribute("y2", window.innerHeight);
-      agent.vLine.style.stroke = boxColor;
-
-      gsap.set([agent.hLine, agent.vLine], { opacity: isMobile() ? 0.25 : 0.45 });
-      return { grabX, grabY };
-    }
-
-    // Physically DRAG an entering element + its synced box & snap lines into its grid slot
-    function dragBuildElement(el) {
+    // Smooth GPU-only drag-and-snap (zero per-frame layout reads!)
+    function dragBuildElement(el, entryRect) {
       if (!fxEnabled || !el || el.dataset.animating === "1") return;
+      // If user is flick-scrolling super fast, let CSS handle the snap with zero JS overhead
+      if (window.__isNavScrolling || scrollVelocity > 70) return;
+
       const agent = getFreeAgent();
       agent.busy = true;
       clearTimeout(agent.idleTimer);
       el.dataset.animating = "1";
 
       const mobile = isMobile();
-      const baseRect = el.getBoundingClientRect();
-      const side = (baseRect.left + baseRect.width / 2) < window.innerWidth / 2 ? -1 : 1;
-      const startX = mobile ? side * 18 : side * (30 + Math.random() * 18);
-      const startY = mobile ? 22 : 30;
-      const boxH = Math.min(baseRect.height, window.innerHeight * 0.82);
+      // Read true unscaled card dimensions so bounding box matches 1:1
+      const trueW = el.offsetWidth || entryRect.width;
+      const trueH = el.offsetHeight || entryRect.height;
+      const liveRect = el.getBoundingClientRect();
+      const finalLeft = liveRect.left + (liveRect.width - trueW) / 2;
+      const finalTop  = liveRect.top + (liveRect.height - trueH) / 2;
 
-      el.classList.add("is-dragging", "state-building");
+      const side = (finalLeft + trueW * 0.5) < window.innerWidth * 0.5 ? -1 : 1;
+      const startX = mobile ? side * 14 : side * 26;
+      const startY = mobile ? 16 : 24;
+      const col = document.body.classList.contains("light-mode") && agent.color === "#00f3ff" ? "#0284c7" : agent.color;
+
+      agent.boxEl.style.borderColor = col;
+      agent.hLine.style.stroke = col;
+      agent.vLine.style.stroke = col;
+      if (agent.dimEl) {
+        agent.dimEl.textContent = `${Math.round(trueW)}×${Math.round(trueH)}px`;
+        agent.dimEl.style.color = col;
+      }
+
+      // Fire converging particle integration as the element materializes
+      if (typeof window.emitParticleEffect === "function") {
+        window.emitParticleEffect("integrate", { left: finalLeft, top: finalTop, width: trueW, height: trueH }, col);
+      }
+      el.classList.add("is-dragging");
       gsap.killTweensOf(el);
 
-      const proxy = { x: startX, y: startY };
-      if (agent.dimEl) {
-        agent.dimEl.textContent = `${Math.round(baseRect.width)}×${Math.round(baseRect.height)}px`;
-        agent.dimEl.style.color = agent.color;
-      }
-      agent.boxEl.style.borderColor = agent.color;
-      agent.hLine.style.stroke = agent.color;
-      agent.vLine.style.stroke = agent.color;
-
       gsap.fromTo(el,
-        { x: startX, y: startY, scale: 0.95, opacity: 0.68 },
+        { x: startX, y: startY, scale: 0.96, opacity: 0.72, force3D: true },
         {
           x: 0,
           y: 0,
           scale: 1,
           opacity: 1,
-          duration: mobile ? 0.22 : 0.28,
-          ease: "power4.out",
+          duration: mobile ? 0.22 : 0.26,
+          ease: "power3.out",
+          force3D: true,
           onUpdate: function () {
             const p = 1 - this.progress();
-            const curLeft = baseRect.left + proxy.x * p;
-            const curTop  = Math.max(4, baseRect.top + proxy.y * p);
-            gsap.set(agent.boxEl, { x: curLeft, y: curTop, width: baseRect.width, height: boxH, opacity: 0.9 });
+            const curL = finalLeft + startX * p;
+            const curT = finalTop + startY * p;
+            gsap.set(agent.boxEl, { x: curL, y: curT, width: trueW, height: trueH, opacity: 0.88, force3D: true });
             gsap.set(agent.cursorEl, {
-              x: Math.max(12, Math.min(window.innerWidth - 26, curLeft + 14)),
-              y: Math.max(66, Math.min(window.innerHeight - 30, curTop + 14)),
-              opacity: 1
+              x: Math.max(10, Math.min(window.innerWidth - 26, curL + 12)),
+              y: Math.max(66, Math.min(window.innerHeight - 28, curT + 12)),
+              opacity: 1,
+              force3D: true
             });
-            agent.hLine.setAttribute("x1", 0);
-            agent.hLine.setAttribute("y1", curTop);
-            agent.hLine.setAttribute("x2", window.innerWidth);
-            agent.hLine.setAttribute("y2", curTop);
-            agent.vLine.setAttribute("x1", curLeft);
-            agent.vLine.setAttribute("y1", 0);
-            agent.vLine.setAttribute("x2", curLeft);
-            agent.vLine.setAttribute("y2", window.innerHeight);
-            gsap.set([agent.hLine, agent.vLine], { opacity: mobile ? 0.22 : 0.42 });
+            if (!isLowEnd) {
+              agent.hLine.setAttribute("x1", 0);
+              agent.hLine.setAttribute("y1", curT);
+              agent.hLine.setAttribute("x2", window.innerWidth);
+              agent.hLine.setAttribute("y2", curT);
+              agent.vLine.setAttribute("x1", curL);
+              agent.vLine.setAttribute("y1", 0);
+              agent.vLine.setAttribute("x2", curL);
+              agent.vLine.setAttribute("y2", window.innerHeight);
+              gsap.set([agent.hLine, agent.vLine], { opacity: 0.35 });
+            }
           },
           onComplete: () => {
-            const pos = syncOverlayToElement(agent, el, "SNAP ✓", false);
+            if (agent.dimEl) agent.dimEl.textContent = "SNAP ✓";
             agent.cursorEl.classList.add("clicking");
-            setTimeout(() => agent.cursorEl.classList.remove("clicking"), 140);
-            emitSparks(pos.grabX, pos.grabY, agent.color, 5);
+            setTimeout(() => agent.cursorEl.classList.remove("clicking"), 130);
 
-            el.classList.remove("is-dragging", "state-building");
+            el.classList.remove("is-dragging");
             gsap.set(el, { clearProps: "transform,opacity" });
             el.dataset.animating = "0";
 
-            gsap.to([agent.boxEl, agent.hLine, agent.vLine], { opacity: 0, duration: 0.18, delay: 0.06 });
+            gsap.to([agent.boxEl, agent.hLine, agent.vLine], { opacity: 0, duration: 0.16, delay: 0.05 });
             agent.busy = false;
-            agent.idleTimer = setTimeout(() => hideAgent(agent), 650);
+            agent.targetEl = null;
           }
         }
       );
     }
 
-    // Grab and lift-dissolve an element exiting the top horizon
-    function dragDeconstructElement(el) {
-      if (!fxEnabled || !el) return;
+    function flashTeardown(entryRect) {
+      if (!fxEnabled || window.__isNavScrolling || scrollVelocity > 70) return;
       const agent = getFreeAgent();
       agent.busy = true;
       clearTimeout(agent.idleTimer);
@@ -1016,154 +1246,471 @@ document.addEventListener("DOMContentLoaded", () => {
       if (horizonEl) {
         horizonEl.classList.add("active");
         clearTimeout(horizonTimer);
-        horizonTimer = setTimeout(() => horizonEl.classList.remove("active"), 450);
+        horizonTimer = setTimeout(() => horizonEl.classList.remove("active"), 320);
       }
 
-      const pos = syncOverlayToElement(agent, el, "TEARDOWN", true);
-      emitSparks(pos.grabX, pos.grabY, "#ff3b6b", 5);
-
-      gsap.to(agent.cursorEl, { y: Math.max(54, pos.grabY - 26), duration: 0.3, ease: "power2.in" });
-      gsap.to([agent.boxEl, agent.hLine, agent.vLine], { opacity: 0, duration: 0.38, delay: 0.1 });
-
-      agent.busy = false;
-      agent.idleTimer = setTimeout(() => hideAgent(agent), 900);
+      // Fire upward particle disintegration as the element dissolves at the top edge
+      if (typeof window.emitParticleEffect === "function") {
+        window.emitParticleEffect("disintegrate", { left: entryRect.left, top: 68, width: entryRect.width, height: 90 }, "#ff3b6b");
+      }
+      const gx = Math.max(14, Math.min(window.innerWidth - 28, entryRect.left + entryRect.width * 0.5));
+      gsap.set(agent.cursorEl, { x: gx, y: 72, opacity: 1, force3D: true });
+      gsap.to(agent.cursorEl, { y: 54, opacity: 0, duration: 0.28, ease: "power2.in", onComplete: () => { agent.busy = false; } });
     }
 
-    const sectionMeta = [
-      { id: "#hero",            log: "Booting LuckyOS & Neural Matrix...",        color: "#7000ff" },
-      { id: "#about",           log: "Dragging Profile & Technical Skills...",    color: "#00f3ff" },
-      { id: "#resume",          log: "Snapping Timeline & Resume Modules...",     color: "#ffb727" },
-      { id: "#blogs",           log: "Assembling Hugo RSS Blog Cards...",         color: "#38bdf8" },
-      { id: "#internship-main", log: "Placing 7Star & Force Friction AI Cards...",color: "#10b981" },
-      { id: "#project",         log: "Mounting 10 Project Modules...",            color: "#00f3ff" },
-      { id: "#github",          log: "Aligning GitHub Chart & Repos...",          color: "#ffb727" },
-      { id: "#certificate",     log: "Positioning Certification Tiles...",        color: "#f43f5e" },
-      { id: "#contact",         log: "Binding Contact Pipeline & hCaptcha...",    color: "#7000ff" }
-    ];
+    // Native IntersectionObserver — runs off main thread, zero scroll jank!
+    let activeNodesSet = new Set();
+    let totalNodesCount = 0;
 
-    function evaluateViewport(isInitial = false) {
-      rafPending = false;
-      const vh = window.innerHeight;
-      const nodes = document.querySelectorAll("[data-build]");
-      const hrs = document.querySelectorAll("hr.build-hr");
+    const buildObserver = new IntersectionObserver((entries) => {
+      let triggered = 0;
+      const maxPerBatch = isLowEnd ? 2 : 3;
 
-      let activeCount = 0;
-      const toBuild = [];
-      const toDecon = [];
-
-      nodes.forEach((el) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
         el.classList.add("build-node");
 
         if (!fxEnabled) {
-          el.classList.remove("state-unbuilt", "state-deconstructing", "state-building", "is-dragging");
+          el.classList.remove("state-unbuilt", "state-deconstructing");
           el.classList.add("state-built");
           if (el.classList.contains("resume-item")) el.classList.add("line-drawn");
-          activeCount++;
+          activeNodesSet.add(el);
           return;
         }
 
-        const rect = el.getBoundingClientRect();
-
-        if (rect.top > vh * 0.90) {
-          el.classList.remove("state-built", "state-deconstructing", "state-building");
-          el.classList.add("state-unbuilt");
-          if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
-        } else if (rect.bottom < Math.min(130, vh * 0.15)) {
-          const wasBuilt = el.classList.contains("state-built");
-          el.classList.remove("state-built", "state-unbuilt", "state-building");
-          el.classList.add("state-deconstructing");
-          if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
-          if (wasBuilt && !isInitial && scrollDir === "down") toDecon.push(el);
-        } else {
+        if (entry.isIntersecting) {
           const wasBuilt = el.classList.contains("state-built");
           el.classList.remove("state-unbuilt", "state-deconstructing");
           el.classList.add("state-built");
           if (el.classList.contains("resume-item")) el.classList.add("line-drawn");
-          activeCount++;
-          if (!wasBuilt && !isInitial) toBuild.push(el);
+          activeNodesSet.add(el);
+
+          if (!wasBuilt && triggered < maxPerBatch) {
+            triggered++;
+            dragBuildElement(el, entry.boundingClientRect);
+          }
+        } else {
+          activeNodesSet.delete(el);
+          if (entry.boundingClientRect.top < 0) {
+            // Exited out the TOP edge -> Deconstruct smoothly
+            const wasBuilt = el.classList.contains("state-built");
+            el.classList.remove("state-built", "state-unbuilt");
+            el.classList.add("state-deconstructing");
+            if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
+            if (wasBuilt && scrollDir === "down" && triggered < 2) {
+              triggered++;
+              flashTeardown(entry.boundingClientRect);
+            }
+          } else {
+            // Below bottom edge -> Unbuilt blueprint
+            el.classList.remove("state-built", "state-deconstructing");
+            el.classList.add("state-unbuilt");
+            if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
+          }
         }
       });
 
-      hrs.forEach((hr) => {
-        const r = hr.getBoundingClientRect();
-        hr.classList.toggle("hr-drawn", !fxEnabled || (r.top < vh * 0.92 && r.bottom > 80));
+      if (hudNodes) hudNodes.textContent = `${activeNodesSet.size} / ${totalNodesCount} ACTIVE`;
+    }, {
+      rootMargin: "-6% 0px -8% 0px",
+      threshold: 0.02
+    });
+
+    const hrObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("hr-drawn", !fxEnabled || entry.isIntersecting);
       });
+    }, { rootMargin: "-4% 0px -6% 0px" });
 
-      // Skip mid-flight cursor drags during navbar jumps so scrolling stays buttery smooth
-      if (!window.__isNavScrolling) {
-        toBuild.slice(0, isMobile() ? 2 : 4).forEach((el) => dragBuildElement(el));
-        toDecon.slice(0, isMobile() ? 1 : 2).forEach((el) => dragDeconstructElement(el));
-      } else {
-        parkAllIdle();
-      }
+    function autoTagExtraContainers(root = document) {
+      const extras = [
+        [".terminal-window",       "<div class='terminal'>"],
+        [".intern-col",            "<div class='intern-module'>"],
+        ["#footer .footer-info",   "<div class='footer-brand'>"],
+        ["#footer .footer-links",  "<nav class='footer-links'>"],
+        ["#footer .footer-social", "<div class='footer-social'>"],
+        ["#blog-teasers .card",    "<article class='blog-card'>"],
+        ["#output .repo-card",     "<article class='repo-card'>"],
+        ["#cert-grid .cert-card",  "<div class='cert-card'>"]
+      ];
+      extras.forEach(([sel, tag]) => {
+        root.querySelectorAll(sel).forEach((el) => {
+          if (!el.hasAttribute("data-build")) el.setAttribute("data-build", "card");
+          if (!el.hasAttribute("data-tag")) el.setAttribute("data-tag", tag);
+        });
+      });
+    }
 
-      // HUD Updates
+    function observeAll(root = document) {
+      autoTagExtraContainers(root);
+      const nodes = root.querySelectorAll("[data-build]");
+      nodes.forEach((el) => {
+        if (el.dataset.obsBound === "1") return;
+        el.dataset.obsBound = "1";
+        el.classList.add("build-node");
+        buildObserver.observe(el);
+      });
+      totalNodesCount = document.querySelectorAll("[data-build]").length;
+
+      root.querySelectorAll("hr.build-hr").forEach((hr) => {
+        if (hr.dataset.obsBound === "1") return;
+        hr.dataset.obsBound = "1";
+        hrObserver.observe(hr);
+      });
+    }
+
+    // Lightweight HUD Scroll Progress & Velocity Tracker
+    const sectionMeta = [
+      { id: "#hero",            log: "LuckyOS Ready...",                        color: "#7000ff" },
+      { id: "#about",           log: "Profile & Technical Skills",              color: "#00f3ff" },
+      { id: "#resume",          log: "Timeline & Resume Modules",               color: "#ffb727" },
+      { id: "#blogs",           log: "Hugo RSS Blog Feed",                      color: "#38bdf8" },
+      { id: "#internship-main", log: "7Star & Force Friction AI",               color: "#10b981" },
+      { id: "#project",         log: "10 Featured Project Modules",             color: "#00f3ff" },
+      { id: "#github",          log: "GitHub Activity & Repositories",          color: "#ffb727" },
+      { id: "#certificate",     log: "Certifications & Credentials",            color: "#f43f5e" },
+      { id: "#contact",         log: "Contact Pipeline & hCaptcha",             color: "#7000ff" }
+    ];
+
+    function updateHudScroll() {
+      hudRaf = false;
+      const vh = window.innerHeight;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
       if (hudPct) hudPct.textContent = `${pct}%`;
       if (hudFill) hudFill.style.width = `${pct}%`;
-      if (hudNodes) hudNodes.textContent = `${activeCount} / ${nodes.length} ACTIVE`;
 
       let activeSec = sectionMeta[0];
       for (const sec of sectionMeta) {
         const sEl = document.querySelector(sec.id);
         if (sEl && sEl.getBoundingClientRect().top <= vh * 0.55) activeSec = sec;
       }
-
-      if (hudLog && hudMode && hudDot) {
-        if (toDecon.length && !toBuild.length) {
-          hudMode.textContent = "TEARDOWN";
-          hudMode.classList.add("teardown");
-          hudLog.textContent = "Deconstructing upper viewport nodes...";
-          hudDot.style.background = "#ff3b6b";
-          hudDot.style.boxShadow = "0 0 8px #ff3b6b";
-        } else {
-          hudMode.textContent = scrollDir === "up" && window.scrollY > 120 ? "REBUILD" : "BUILD";
-          hudMode.classList.remove("teardown");
-          hudLog.textContent = activeSec.log;
-          hudDot.style.background = activeSec.color;
-          hudDot.style.boxShadow = `0 0 8px ${activeSec.color}`;
-        }
+      if (hudLog) hudLog.textContent = activeSec.log;
+      if (hudMode) {
+        hudMode.textContent = scrollDir === "up" && window.scrollY > 120 ? "REBUILD" : "BUILD";
+        hudMode.classList.remove("teardown");
       }
-    }
-
-    function scheduleEval() {
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => evaluateViewport(false));
+      if (hudDot) {
+        hudDot.style.background = activeSec.color;
+        hudDot.style.boxShadow = `0 0 8px ${activeSec.color}`;
+      }
     }
 
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
+      scrollVelocity = Math.abs(y - prevScrollY);
       scrollDir = y >= prevScrollY ? "down" : "up";
       prevScrollY = y;
-      scheduleEval();
+      if (!hudRaf) {
+        hudRaf = true;
+        requestAnimationFrame(updateHudScroll);
+      }
     }, { passive: true });
 
-    window.addEventListener("resize", () => {
-      parkAllIdle();
-      scheduleEval();
+    window.addEventListener("resize", parkAllIdle);
+    window.addEventListener("nav-scroll-settled", () => {
+      scrollVelocity = 0;
+      updateHudScroll();
     });
-    window.addEventListener("nav-scroll-settled", () => evaluateViewport(false));
+
+    window.__fxPaused = !fxEnabled;
 
     if (fxToggleBtn) {
       fxToggleBtn.addEventListener("click", () => {
         fxEnabled = !fxEnabled;
+        window.__fxPaused = !fxEnabled;
         document.body.classList.toggle("fx-paused", !fxEnabled);
-        fxToggleBtn.textContent = fxEnabled ? "FX: ON" : "FX: OFF";
         fxToggleBtn.classList.toggle("off", !fxEnabled);
-        if (!fxEnabled) parkAllIdle();
-        evaluateViewport(true);
+        fxToggleBtn.setAttribute("aria-pressed", String(!fxEnabled));
+        fxToggleBtn.innerHTML = fxEnabled
+          ? `<i class="bi bi-pause-fill"></i> <span>Pause</span>`
+          : `<i class="bi bi-play-fill"></i> <span>Play</span>`;
+
+        if (!fxEnabled) {
+          parkAllIdle();
+          document.querySelectorAll("[data-build]").forEach((el) => {
+            gsap.killTweensOf(el);
+            gsap.set(el, { clearProps: "transform,opacity" });
+            el.classList.remove("state-unbuilt", "state-deconstructing", "is-dragging");
+            el.classList.add("state-built");
+            if (el.classList.contains("resume-item")) el.classList.add("line-drawn");
+          });
+          document.querySelectorAll("hr.build-hr").forEach((hr) => hr.classList.add("hr-drawn"));
+          if (hudMode) hudMode.textContent = "PAUSED";
+          if (hudLog) hudLog.textContent = "Animations paused for reading";
+        } else {
+          updateHudScroll();
+        }
       });
     }
 
     ["blog-teasers", "output", "cert-grid"].forEach((id) => {
       const c = document.getElementById(id);
       if (!c) return;
-      new MutationObserver(() => scheduleEval()).observe(c, { childList: true, subtree: true });
+      new MutationObserver(() => observeAll(c)).observe(c, { childList: true, subtree: true });
     });
 
-    parkAllIdle();
-    evaluateViewport(true);
+    observeAll(document);
+    updateHudScroll();
   })();
 });
+
+/* ---------------------------------------------------------
+     10. LIQUID CURSOR REVEAL, CLICK MOMENTUM, 3D FLIP & CYLINDER CAROUSEL
+     --------------------------------------------------------- */
+  (function initInteractiveMotionSuite() {
+    if (typeof gsap === "undefined") return;
+    const isTouch = window.matchMedia("(hover: none)").matches;
+
+    // A. Liquid Cursor Reveal (smooth spring follow, GPU translate3d only)
+    const liquidEl = document.getElementById("liquid-cursor");
+    if (liquidEl && !isTouch) {
+      let lx = -100, ly = -100, tx = -100, ty = -100;
+      const hoverTargets = "a, button, .icon-box, .repo-card, .cert-card, .internship-card, .glass-panel";
+
+      window.addEventListener("mousemove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        liquidEl.style.opacity = window.__fxPaused ? "0" : "1";
+        liquidEl.classList.toggle("expanded", Boolean(e.target.closest?.(hoverTargets)));
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", () => { liquidEl.style.opacity = "0"; });
+
+      (function animateLiquid() {
+        requestAnimationFrame(animateLiquid);
+        if (window.__fxPaused || document.hidden) return;
+        lx += (tx - lx) * 0.16;
+        ly += (ty - ly) * 0.16;
+        const half = liquidEl.classList.contains("expanded") ? 95 : 70;
+        liquidEl.style.transform = `translate3d(${lx - half}px, ${ly - half}px, 0)`;
+      })();
+    }
+
+    // B. Object Click Momentum (Physics Recoil + Elastic Overshoot)
+    const momentumSel = ".btn, .icon-box, .repo-card, .cert-card, .page-btn, .view-mode-btn, .cyl-nav-btn, .intern-pill";
+    document.body.addEventListener("pointerdown", (e) => {
+      if (window.__fxPaused) return;
+      const el = e.target.closest(momentumSel);
+      if (!el || el.classList.contains("is-flipped")) return;
+      const r = el.getBoundingClientRect();
+      const offsetX = ((e.clientX - r.left) / (r.width || 1) - 0.5) * 8;
+      gsap.fromTo(el,
+        { scale: 0.95, x: offsetX },
+        { scale: 1, x: 0, duration: 0.45, ease: "elastic.out(1, 0.45)", overwrite: "auto", clearProps: "x,scale" }
+      );
+    }, { passive: true });
+
+    // C. Build Clean Back-Face Inspector on Project Cards (No Flip Button)
+    document.querySelectorAll("#project .icon-box").forEach((card) => {
+      card.querySelectorAll("img, a").forEach((node) => node.setAttribute("draggable", "false"));
+      if (card.querySelector(".card-back-face")) return;
+      const titleEl = card.querySelector(".title");
+      const linkEl = card.querySelector(".title a");
+      const descEl = card.querySelector(".description");
+      const titleText = titleEl ? titleEl.textContent.trim() : "Project Module";
+      const href = linkEl ? linkEl.getAttribute("href") : null;
+
+      const back = document.createElement("div");
+      back.className = "card-back-face";
+      back.innerHTML = `
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);">360° MODULE VIEW</span>
+        <h4 style="font-size:1.08rem;margin:0;">${titleText}</h4>
+        <p style="font-size:0.86rem;opacity:0.9;margin:0;">${descEl ? descEl.textContent.trim().slice(0, 145) + "..." : ""}</p>
+        ${href ? `<a href="${href}" target="_blank" draggable="false" class="btn hero-btn-primary btn-sm mt-2">Launch Live <i class="bi bi-box-arrow-up-right"></i></a>` : `<span class="intern-pill">Showcase Build</span>`}
+      `;
+      card.appendChild(back);
+    });
+
+    // Attach small 360° badge wherever 360° spin is implemented (including dynamic Blogs/Repos/Certs)
+    const spinBadgeTargets = "#project .icon-box, #blog-teasers .card, #output .repo-card, #cert-grid .cert-card, .internship-card";
+    function attachSpinBadges(root = document) {
+      root.querySelectorAll(spinBadgeTargets).forEach((card) => {
+        if (card.querySelector(".card-spin-badge")) return;
+        const badge = document.createElement("span");
+        badge.className = "card-spin-badge";
+        badge.innerHTML = `<i class="bi bi-arrow-left-right"></i> 360°`;
+        card.appendChild(badge);
+      });
+    }
+    attachSpinBadges(document);
+    ["blog-teasers", "output", "cert-grid"].forEach((id) => {
+      const c = document.getElementById(id);
+      if (c) new MutationObserver(() => attachSpinBadges(c)).observe(c, { childList: true, subtree: true });
+    });
+
+    // C2. Continuous Horizontal 360°+ Drag-Spin (Front -> Back -> Front -> Back...)
+    const spinCardSelector = "#project .icon-box, #blog-teasers .card, #output .repo-card, #cert-grid .cert-card, .internship-card";
+    let dragCard = null;
+    let pointerId = null;
+    let dragStartX = 0;
+    let baseRotY = 0;
+    let rotY = 0;
+    let velY = 0;
+    let hasDragged = false;
+    window.__is3DDragging = false;
+
+    // Prevent native ghost-image dragging inside all spinnable cards
+    document.body.addEventListener("dragstart", (e) => {
+      if (e.target.closest?.(spinCardSelector)) e.preventDefault();
+    });
+
+    function updateFacingSide(card, deg) {
+      if (!card.classList.contains("icon-box")) return;
+      const norm = ((deg % 360) + 360) % 360;
+      card.classList.toggle("showing-back", norm > 90 && norm < 270);
+    }
+
+    document.body.addEventListener("pointerdown", (e) => {
+      if (window.__fxPaused || e.button === 2) return;
+      if (e.target.closest("a, button, input, textarea")) return;
+      const card = e.target.closest(spinCardSelector);
+      if (!card) return;
+
+      dragCard = card;
+      pointerId = e.pointerId;
+      dragStartX = e.clientX;
+      baseRotY = parseFloat(card.dataset.rotY || "0");
+      rotY = baseRotY;
+      velY = 0;
+      hasDragged = false;
+      window.__is3DDragging = true;
+
+      card.style.transition = "none";
+      try { card.setPointerCapture(pointerId); } catch {}
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragCard) return;
+      const dx = e.clientX - dragStartX;
+      if (!hasDragged && Math.abs(dx) < 3) return;
+
+      hasDragged = true;
+      dragCard.classList.add("is-3d-dragging");
+
+      // Effortless horizontal 360°+ rotation (light drag spins smoothly)
+      const sensitivity = window.innerWidth <= 768 ? 1.65 : 1.45;
+      const nextRotY = baseRotY + dx * sensitivity;
+      velY = velY * 0.4 + (nextRotY - rotY) * 0.6; // Smoothed angular velocity
+      rotY = nextRotY;
+
+      updateFacingSide(dragCard, rotY);
+      dragCard.style.transform = `perspective(1200px) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
+    }, { passive: true });
+
+    function end3DDrag() {
+      if (!dragCard) return;
+      const card = dragCard;
+      try { if (pointerId !== null) card.releasePointerCapture(pointerId); } catch {}
+      dragCard = null;
+      pointerId = null;
+      window.__is3DDragging = false;
+      card.classList.remove("is-3d-dragging");
+
+      if (!hasDragged) {
+        card.style.transition = "";
+        return;
+      }
+
+      // Effortless glide momentum on flick/release
+      const projected = rotY + velY * 10;
+      const snapStep = card.classList.contains("icon-box") ? 180 : 360;
+      const snapped = Math.round(projected / snapStep) * snapStep;
+      const norm = ((snapped % 360) + 360) % 360;
+      const showingBack = card.classList.contains("icon-box") && norm === 180;
+
+      card.dataset.rotY = String(snapped);
+      card.classList.toggle("showing-back", showingBack);
+      card.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+      card.style.transform = `perspective(1200px) rotateY(${snapped}deg) scale3d(1, 1, 1)`;
+
+      // Normalize angle cleanly after settle if facing front
+      setTimeout(() => {
+        if (!card.classList.contains("is-3d-dragging") && !showingBack) {
+          card.style.transition = "none";
+          card.dataset.rotY = "0";
+          card.style.transform = "";
+        }
+      }, 580);
+    }
+
+    window.addEventListener("pointerup", end3DDrag);
+    window.addEventListener("pointercancel", end3DDrag);
+
+    // Block accidental clicks right after a drag-spin
+    document.body.addEventListener("click", (e) => {
+      if (hasDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasDragged = false;
+      }
+    }, true);
+
+    // D. 3D Cylinder Carousel Mode for Projects (Touch-Swipe + Responsive)
+    const stage = document.getElementById("project-grid-stage");
+    const toggleCylBtn = document.getElementById("toggle-cylinder-btn");
+    const cylControls = document.getElementById("cylinder-controls");
+    const cylPrev = document.getElementById("cyl-prev");
+    const cylNext = document.getElementById("cyl-next");
+
+    if (stage && toggleCylBtn) {
+      let isCylinder = false;
+      let angle = 0;
+      let ring = null;
+      const items = [...stage.children];
+      const step = 360 / Math.max(1, items.length);
+
+      function layoutCylinder() {
+        if (!ring) return;
+        const radius = window.innerWidth <= 768 ? 390 : 480;
+        items.forEach((col, i) => {
+          col.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+        });
+        ring.style.transform = `translateZ(-${radius}px) rotateY(${angle}deg)`;
+      }
+
+      function setCylinderMode(enable) {
+        isCylinder = enable;
+        toggleCylBtn.classList.toggle("active", enable);
+        toggleCylBtn.innerHTML = enable
+          ? `<i class="bi bi-grid-3x3-gap-fill"></i> <span>Grid View</span>`
+          : `<i class="bi bi-badge-3d-fill"></i> <span>3D Cylinder View</span>`;
+        if (cylControls) cylControls.classList.toggle("d-none", !enable);
+
+        if (enable) {
+          stage.classList.add("cylinder-mode");
+          ring = document.createElement("div");
+          ring.className = "cylinder-ring";
+          items.forEach((col) => ring.appendChild(col));
+          stage.appendChild(ring);
+          layoutCylinder();
+        } else {
+          stage.classList.remove("cylinder-mode");
+          items.forEach((col) => {
+            col.style.transform = "";
+            stage.appendChild(col);
+          });
+          ring?.remove();
+          ring = null;
+        }
+      }
+
+      toggleCylBtn.addEventListener("click", () => setCylinderMode(!isCylinder));
+      cylPrev?.addEventListener("click", () => { angle += step; layoutCylinder(); });
+      cylNext?.addEventListener("click", () => { angle -= step; layoutCylinder(); });
+
+      // Touch swipe support on mobile
+      let touchStartX = 0;
+      stage.addEventListener("touchstart", (e) => { if (isCylinder) touchStartX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (!isCylinder) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 35) {
+          angle += dx > 0 ? step : -step;
+          layoutCylinder();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => { if (isCylinder) layoutCylinder(); });
+    }
+  })();
