@@ -6,81 +6,108 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Lucky Taorem - Portfolio | Projects, Resume, Certificates</title>
-  <meta
-    content="Portfolio of Taorem Lucky Singh (Lucky Taorem). Explore my projects, resume, and certifications. Skilled in Website Building and JAVA."
-    name="description">
-  <meta
-    content="luckytaorem, Lucky Taorem ,Taorem Lucky Singh, Lucky Singh, Lucky, Taorem, Lovely Professional University, Manipur, LPU, portfolio"
-    name="keywords">
+  <meta content="Portfolio of Taorem Lucky Singh (Lucky Taorem). Full-Stack Web & AI Engineer. Explore projects, resume, internships, and certifications." name="description">
+  <meta content="luckytaorem, Lucky Taorem, Taorem Lucky Singh, Lucky Singh, Lucky, Taorem, Lovely Professional University, Manipur, LPU, portfolio" name="keywords">
   <meta name="google-site-verification" content="i8FXlaFc-ZLFqIzN-rgTIK614f6dGg1gz8HAegeb4tI" />
-  <!-- Favicons -->
+
+  <!-- Favicons & Canonical -->
   <link href="assets/img/icon.webp" rel="icon">
   <link rel="canonical" href="https://luckytaorem.github.io">
 
   <!-- Google Fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Satisfy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Satisfy&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.0/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 
-  <!-- Template Main CSS File -->
+  <!-- Main Revamped Stylesheet -->
   <link href="assets/css/style.css" rel="stylesheet">
+
   <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Lucky Taorem - Web Developer & SEO Enthusiast" />
+  <meta property="og:title" content="Lucky Taorem - Full-Stack Web & AI Engineer" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://luckytaorem.github.io" />
   <meta property="og:image" content="https://luckytaorem.github.io/assets/img/og-image.png" />
-  <meta property="og:description"
-    content="Explore the portfolio and SEO projects of Lucky Taorem, frontend web developer and digital optimizer." />
+  <meta property="og:description" content="Explore the portfolio and AI/Web projects of Taorem Lucky Singh, Full-Stack Web & AI Engineer." />
   <meta property="og:site_name" content="Lucky Taorem Portfolio" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lucky Taorem - Web Developer & SEO Enthusiast" />
-  <meta name="twitter:description"
-    content="Explore the portfolio and SEO projects of Lucky Taorem, frontend web developer and digital optimizer." />
+  <meta name="twitter:title" content="Lucky Taorem - Full-Stack Web & AI Engineer" />
+  <meta name="twitter:description" content="Explore the portfolio and AI/Web projects of Taorem Lucky Singh, Full-Stack Web & AI Engineer." />
   <meta name="twitter:image" content="https://luckytaorem.github.io/assets/img/og-image.png" />
-  <meta name="twitter:site" content="@taorem_lucky" /> <!-- Replace with your actual @username -->
+  <meta name="twitter:site" content="@taorem_lucky" />
 
   <link rel="preload" as="image" href="assets/img/lucky.webp">
   <link rel="preload" as="image" href="assets/img/index.webp">
-  <!-- <link rel="preload" href="https://blogs.taoremtls.in/wp-json/wp/v2/posts?per_page=3&_embed" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="https://shop.taoremtls.in/wp-json/wc/store/v1/products?per_page=4&orderby=date&order=desc" as="fetch" crossorigin="anonymous"> -->
-  <!-- <link rel="preload" href="index-games.json" as="fetch" crossorigin="anonymous"> -->
+
   <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
+  <!-- Ambient Blueprint Grid, Neural Canvas & Real-Cursor Lighting -->
+  <div class="blueprint-grid-bg" aria-hidden="true"></div>
+  <div id="cursor-spotlight" aria-hidden="true"></div>
   <canvas id="neural-bg"></canvas>
+
+  <!-- Top Scroll Progress Rail & Top Deconstruction Horizon Beam -->
+  <div id="scroll-progress-rail" aria-hidden="true"></div>
+  <div id="teardown-horizon" aria-hidden="true"></div>
+
+  <!-- ======= Multi-Agent Drag-and-Snap Stage (6 Nameless Cursors + Live Synced Boxes & Guidelines) ======= -->
+  <div id="ai-agent-stage" aria-hidden="true">
+    <svg id="agent-laser-svg" class="agent-laser-svg" width="100%" height="100%"></svg>
+    <div id="agent-boxes-layer"></div>
+    <div id="agent-cursors-layer"></div>
+    <div id="agent-sparks"></div>
+  </div>
+
+  <!-- ======= Live Build / Teardown Telemetry HUD (Bottom-Left) ======= -->
+  <div id="agent-hud" class="agent-hud" role="status" aria-live="polite">
+    <div class="hud-top">
+      <span class="hud-dot" id="hud-dot"></span>
+      <span class="hud-mode" id="hud-mode">BUILD</span>
+      <span class="hud-log" id="hud-log">Ready to assemble DOM...</span>
+      <span class="hud-pct" id="hud-pct">0%</span>
+    </div>
+    <div class="hud-meta-row">
+      <span class="hud-nodes" id="hud-nodes">0 / 0 ACTIVE</span>
+      <button type="button" id="hud-fx-toggle" class="hud-fx-btn" title="Toggle Build & Teardown FX">FX: ON</button>
+    </div>
+    <div class="hud-bar-track">
+      <div class="hud-bar-fill" id="hud-bar-fill"></div>
+    </div>
+  </div>
+
   <!-- ======= Header ======= -->
   <header id="header" class="fixed-top d-flex align-items-center header-transparent">
     <div class="container d-flex justify-content-between align-items-center">
-
-      <div class="logo">
-      </div>
+      <a href="#hero" class="logo scrollto">
+        <span class="logo-bracket">&lt;</span>Lucky<span class="logo-accent">/&gt;</span>
+      </a>
 
       <nav id="navbar" class="navbar">
         <ul>
           <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
           <li><a class="nav-link scrollto" href="#about">About</a></li>
           <li><a class="nav-link scrollto" href="#resume">Resume</a></li>
-          <li><a class="nav-link scrollto" href="/services/">Services</a></li>
           <li><a class="nav-link scrollto" href="#blogs">Blogs</a></li>
           <li><a class="nav-link scrollto" href="#internship-main">Internship</a></li>
           <li><a class="nav-link scrollto" href="#project">Project</a></li>
-          <li><a class="nav-link scrollto" href="#github">GitHub Repo</a></li>
+          <li><a class="nav-link scrollto" href="#github">GitHub</a></li>
           <li><a class="nav-link scrollto" href="#certificate">Certificate</a></li>
           <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="header-right d-flex align-items-center" style="gap: 15px;">
+      <div class="header-right d-flex align-items-center" style="gap: 14px;">
         <div class="header-actions">
-          <label class="theme-switch" for="theme-toggle">
+          <label class="theme-switch" for="theme-toggle" aria-label="Toggle Dark and Light Theme">
             <input type="checkbox" id="theme-toggle" />
             <div class="slider round">
               <i class="bi bi-sun-fill sun"></i>
@@ -90,20 +117,27 @@
         </div>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </div>
-
     </div>
-  </header><!-- End Header -->
+  </header>
 
   <!-- ======= Hero Section ======= -->
-  <section id="hero">
-    <div class="hero-container" data-aos="zoom-in" data-aos-delay="100">
+  <section id="hero" class="hero-section">
+    <div class="hero-container">
       <h1 class="name">Taorem Lucky Singh</h1>
-      <h2>I'm an <span class="typed-text"></span></h2>
-      <a href="/LuckyTaorem.pdf" download class="btn"><i class="bi bi-cloud-arrow-down-fill"></i> Download CV</a>
-      <div class="terminal-window fade-in-up" data-aos="fade-up" data-aos-delay="300">
+      <h2>I'm <span class="typed-text"></span></h2>
+      <div class="hero-cta-row">
+        <a href="/LuckyTaorem.pdf" download class="btn hero-btn-primary">
+          <i class="bi bi-cloud-arrow-down-fill"></i> Download CV
+        </a>
+        <a href="#project" class="btn hero-btn-ghost scrollto">
+          <i class="bi bi-grid-1x2-fill"></i> View Projects
+        </a>
+      </div>
+
+      <div class="terminal-window">
         <div class="terminal-header">
           <div class="terminal-buttons">
-            <span class="close"></span>
+            <span class="close" title="Close Terminal"></span>
             <span class="minimize"></span>
             <span class="maximize"></span>
           </div>
@@ -113,599 +147,299 @@
           <pre><code id="terminal-text"></code><span class="cursor">_</span></pre>
         </div>
       </div>
-      <a href="#about" class="btn-scroll scrollto" title="Scroll Down"><i class="bi bi-chevron-down"></i></a>
+
+      <a href="#about" class="btn-scroll scrollto" title="Scroll Down" aria-label="Scroll to About Section">
+        <i class="bi bi-chevron-down"></i>
+      </a>
     </div>
-  </section><!-- End Hero -->
+  </section>
 
   <main id="main">
-
     <!-- ======= About Me Section ======= -->
-    <section id="about" class="about" data-aos="fade-up" data-aos-delay="100">
+    <section id="about" class="about">
       <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='about'&gt;">
           <span>About Me</span>
           <h2>About Me</h2>
-          <p>Here's Who I am and What I do</p>
+          <p>Full-Stack Web &amp; AI Engineer building high-performance digital products</p>
         </div>
-        <div class="row">
-          <div class="image col-lg-4 d-flex align-items-stretch justify-content-center justify-content-lg-start mb-3"
-            data-aos="fade-right"></div>
-          <div class="col-lg-8 d-flex flex-column align-items-stretch" data-aos="fade-left" data-aos-delay="100">
-            <div class="content ps-lg-4 d-flex flex-column justify-content-center">
-              <div class="row">
-                <div class="col-lg-6">
-                  <ul>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Name:</strong> <span class="name">Taorem Lucky
-                        Singh</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span><a
-                          href="https://luckytaorem.github.io">https://luckytaorem.github.io</a></span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span class="phone">+91
-                        9362657944</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span class="location">Moreh,
-                        Manipur, India</span></li>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4 d-flex">
+            <div class="image w-100" data-build="card" data-agent="ui" data-tag="&lt;figure class='profile-card'&gt;"></div>
+          </div>
+
+          <div class="col-lg-8 d-flex flex-column justify-content-center">
+            <div class="content glass-panel p-4" data-build="card" data-agent="css" data-tag="&lt;div class='bio-grid'&gt;">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <ul class="bio-list">
+                    <li><i class="bi bi-chevron-right"></i> <strong>Name:</strong> <span class="name">Taorem Lucky Singh</span></li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span><a href="https://luckytaorem.github.io">https://luckytaorem.github.io</a></span></li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span class="phone">+91 9362657944</span></li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span class="location">Moreh, Manipur, India</span></li>
                   </ul>
                 </div>
-                <div class="col-lg-6">
-                  <ul>
+                <div class="col-md-6">
+                  <ul class="bio-list">
                     <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span id="age"></span></li>
-                    <script>
-                      function calculateAge(birthdate) {
-                        const today = new Date();
-                        let age = today.getFullYear() - birthdate.getFullYear();
-                        const monthDifference = today.getMonth() - birthdate.getMonth();
-                        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthdate.getDate())) {
-                          age--;
-                        }
-                        return age;
-                      }
-
-                      const birthdate = new Date('2001-10-18');
-                      const ageElement = document.getElementById('age');
-                      ageElement.textContent = calculateAge(birthdate);
-                    </script>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span id="degree">B.Tech</span>
-                    </li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span
-                        class="email">luckytaorem5@gmail.com</span></li>
-                  </ul>
-                </div>
-                <div class="col-lg-12">
-                  <div class="section-title">
-                    <span>Technical Skills</span>
-                    <h2>Technical Skills</h2>
-                  </div>
-                  <ul class="list-unstyled">
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Full-Stack & Web Dev:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="web-dev">React (Vite), Node.js, Express, PHP, WordPress, JavaScript (ES6+), HTML5,
-                          CSS3, Responsive Design, JSP, Elementor, Bootstrap, Tailwind CSS</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>AI, Backend & APIs:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="backend-api">Python, FastAPI, Java, LLMs, Pinecone, Microservices, REST APIs, GraphQL,
-                          Springboot, Spring MVC</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Cloud & DevOps:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="cloud-devops">AWS, Azure, Docker, Git, GitHub Actions (CI/CD), Cron Jobs, cPanel
-                          Administration</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Analytics & Web SEO:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="analytics-seo">Technical SEO, GA4 Analytics, Google Tag Manager (GTM), Schema Markup,
-                          Speed Optimization</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Database:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="database">MySQL, MongoDB</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Platform:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="platform">Windows, Ubuntu</span>
-                      </div>
-                    </li>
-
-                    <li class="row mb-3 align-items-start">
-                      <div class="col-md-4 col-lg-3 d-flex">
-                        <i class="bi bi-chevron-right text-primary mt-1 me-2"></i>
-                        <strong>Soft Skills:</strong>
-                      </div>
-                      <div class="col-md-8 col-lg-9">
-                        <span id="soft_skills">Team Work, Problem Solving, Adaptability</span>
-                      </div>
-                    </li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span id="degree">B.Tech (CSE)</span></li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span class="email">luckytaorem5@gmail.com</span></li>
+                    <li><i class="bi bi-chevron-right"></i> <strong>Focus:</strong> <span>Full-Stack Web &amp; AI Systems</span></li>
                   </ul>
                 </div>
               </div>
+            </div>
 
+            <div class="skills-block mt-4" data-build="card" data-agent="ui" data-tag="&lt;section class='tech-stack'&gt;">
+              <div class="sub-heading">
+                <i class="bi bi-cpu-fill"></i>
+                <h3>Technical Skills</h3>
+              </div>
+              <ul class="list-unstyled skills-list mb-0">
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Full-Stack &amp; Web Dev</span>
+                  <span id="web-dev" class="skill-val">React (Vite), Node.js, Express, PHP, WordPress, JavaScript (ES6+), HTML5, CSS3, Responsive Design, JSP, Elementor, Bootstrap, Tailwind CSS</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> AI, Backend &amp; APIs</span>
+                  <span id="backend-api" class="skill-val">Python, FastAPI, Java, LLMs, Pinecone, Microservices, REST APIs, GraphQL, Springboot, Spring MVC</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Cloud &amp; DevOps</span>
+                  <span id="cloud-devops" class="skill-val">AWS, Azure, Docker, Git, GitHub Actions (CI/CD), Cron Jobs, cPanel Administration</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Analytics &amp; Web SEO</span>
+                  <span id="analytics-seo" class="skill-val">Technical SEO, GA4 Analytics, Google Tag Manager (GTM), Schema Markup, Speed Optimization</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Database</span>
+                  <span id="database" class="skill-val">MySQL, MongoDB</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Platform</span>
+                  <span id="platform" class="skill-val">Windows, Ubuntu</span>
+                </li>
+                <li class="skill-row">
+                  <span class="skill-cat"><i class="bi bi-chevron-right"></i> Soft Skills</span>
+                  <span id="soft_skills" class="skill-val">Team Work, Problem Solving, Adaptability</span>
+                </li>
+              </ul>
             </div>
           </div>
-
         </div>
-    </section><!-- End About Me Section -->
-    <hr>
+      </div>
+    </section>
+
+    <hr class="build-hr">
+
     <!-- ======= My Resume Section ======= -->
     <section id="resume" class="resume">
       <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='resume'&gt;">
           <span>My Resume</span>
           <h2>My Resume</h2>
-          <!-- <p>Sit sint consectetur velit quisquam cupiditate impedit suscipit alias</p> -->
+          <p>Education, engineering experience, and core milestones</p>
         </div>
 
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Summary</h3>
-            <div class="resume-item pb-0">
-              <h4 class="name"></h4>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="resume-title" data-build="header" data-tag="&lt;h3&gt;Summary&lt;/h3&gt;">Summary</h3>
+            <div class="resume-item pb-0" data-build="timeline" data-agent="css">
+              <h4 class="name">Taorem Lucky Singh</h4>
               <p><em class="summary">
-                  Full-Stack Web & AI Engineer with a B.Tech in Computer Science, delivering high-performance,
-                  data-driven solutions. Specialized in
-                  building scalable microservices, responsive design applications, and context-aware RAG chatbots. Adept
-                  at leveraging AWS, Azure,
-                  and Docker to deploy robust REST/GraphQL APIs, consistently optimizing performance metrics and user
-                  retention.
-                </em></p>
-              <!-- <p> -->
+                Full-Stack Web &amp; AI Engineer with a B.Tech in Computer Science, delivering high-performance, data-driven solutions. Specialized in building scalable microservices, responsive design applications, and context-aware RAG chatbots. Adept at leveraging AWS, Azure, and Docker to deploy robust REST/GraphQL APIs, consistently optimizing performance metrics and user retention.
+              </em></p>
               <ul>
                 <li class="location">Moreh, Manipur, India</li>
                 <li class="phone">+91 9362657944</li>
                 <li class="email">luckytaorem5@gmail.com</li>
               </ul>
-              <!-- </p> -->
             </div>
 
-            <h3 class="resume-title">Education</h3>
+            <h3 class="resume-title" data-build="header" data-tag="&lt;h3&gt;Education&lt;/h3&gt;">Education</h3>
             <div id="education">
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Bachelor (Computer Science and Engineering)</h4>
                 <h5>2022 - 2025</h5>
                 <p><em>Lovely Professional University (LPU), Kapurthala, Punjab</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="css">
                 <h4>Diploma (Computer Science and Engineering)</h4>
                 <h5>2019 - 2022</h5>
                 <p><em>Lovely Professional University (LPU), Kapurthala, Punjab</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Higher Secondary</h4>
                 <h5>2016 - 2018</h5>
                 <p><em>DAV Public School, Sangakpham, Manipur</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="css">
                 <h4>Nursery to High School</h4>
-                <h5> - 2016</h5>
+                <h5>- 2016</h5>
                 <p><em>St. George High School, Moreh, Manipur</em></p>
               </div>
             </div>
 
-            <h3 class="resume-title">Internship</h3>
+            <h3 class="resume-title" data-build="header" data-tag="&lt;h3&gt;Internship&lt;/h3&gt;">Internship</h3>
             <div id="internship">
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>7Star MedTech</h4>
-                <h5>SEO Intern</h5><br>
+                <h5>SEO Intern</h5>
                 <h5>Feb 2025 - May 2025</h5>
-                <p>I was responsible for performing comprehensive SEO tasks aimed at improving the client's online
-                  visibility. My role involved conducting detailed site audits to identify and resolve on-site issues,
-                  optimizing content and metadata for on-page SEO, and implementing off-page SEO strategies such as
-                  backlink generation and outreach. <br><br> I also focused on technical SEO enhancements, including
-                  site speed
-                  optimization, structured data implementation, and ensuring proper indexing through sitemap and
-                  robots.txt configuration.<br><br> Additionally, I conducted competitor analysis to identify growth
-                  opportunities, performed keyword research using various tools, and supported local SEO efforts by
-                  managing Google Business Profile and local citations. During my internship, I gained hands-on
-                  experience across the full spectrum of SEO practices and contributed to a measurable increase in
-                  search engine rankings and organic traffic.</p>
+                <p>Conducted detailed site audits, on-page &amp; off-page SEO, backlink outreach, technical SEO enhancements (site speed, structured data, sitemaps, robots.txt), competitor analysis, keyword research, and Google Business Profile management—contributing to measurable increases in search rankings and organic traffic.</p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="css">
                 <h4>Force Friction AI</h4>
-                <h5>WordPress Developer</h5><br>
+                <h5>WordPress Developer</h5>
                 <h5>Jun 2025 - Jun 2026</h5>
-                <p>As a WordPress Developer at ForceFriction, I was responsible for managing and maintaining the
-                  company’s WordPress-based digital infrastructure. My role included ensuring website performance and
-                  uptime, optimizing user experience across devices, and implementing custom design and functionality
-                  using Elementor and custom code. <br><br>A major focus of the internship involved integrating
-                  international
-                  payment gateways such as PayPal and Razorpay to ensure seamless global transactions. I troubleshot
-                  compatibility issues, implemented secure checkout flows, and configured regional settings to support
-                  inclusive pricing and currency display. <br><br>Additionally, I contributed to plugin audits,
-                  performance
-                  tuning, schema enhancements, and SEO-ready metadata strategy to boost discoverability. Through this
-                  hands-on experience, I enhanced my skills in WordPress development, international e-commerce
-                  workflows, and user-centric design.</p>
+                <p>Managed and maintained WordPress-based digital infrastructure, custom Elementor &amp; code modules, international payment gateway integrations (PayPal and Razorpay), secure checkout flows, plugin audits, performance tuning, and schema/metadata SEO strategy.</p>
               </div>
             </div>
-
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Languages</h3>
-            <div class="resume-item pb-0">
-              <ul id="languages">
-                <li>
-                  <h4>English</h4>
-                </li>
-                <li>
-                  <h4>Hindi</h4>
-                </li>
-                <li>
-                  <h4>Manipuri</h4>
-                </li>
-                <li>
-                  <h4>Japanese</h4>
-                </li>
-                <li>
-                  <h4>Nepali</h4>
-                </li>
+
+          <div class="col-lg-6">
+            <h3 class="resume-title" data-build="header" data-tag="&lt;h3&gt;Languages&lt;/h3&gt;">Languages</h3>
+            <div class="resume-item pb-0" data-build="timeline" data-agent="ui">
+              <ul id="languages" class="lang-pills">
+                <li>English</li>
+                <li>Hindi</li>
+                <li>Manipuri</li>
+                <li>Japanese</li>
+                <li>Nepali</li>
               </ul>
             </div>
 
-            <h3 class="resume-title">My Project</h3>
+            <h3 class="resume-title" data-build="header" data-tag="&lt;h3&gt;My Project&lt;/h3&gt;">My Project</h3>
             <div id="projects">
-              <div class="resume-item">
-                <h4>EduBattle Arena: E-Sports Coding & Assessment</h4>
-                <p><em>A real-time competitive coding platform built on the MERN stack and Socket.io, featuring live 1v1
-                    matchmaking, secure multi-language execution pipelines, and a proctored teacher dashboard with
-                    anti-cheat telemetry.</em></p>
+              <div class="resume-item" data-build="timeline" data-agent="css">
+                <h4>EduBattle Arena: E-Sports Coding &amp; Assessment</h4>
+                <p><em>Real-time competitive coding platform built on the MERN stack and Socket.io, featuring live 1v1 matchmaking, secure multi-language execution pipelines, and a proctored teacher dashboard with anti-cheat telemetry.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Secure Passkey Vault: Encrypted File Sharing</h4>
-                <p><em>A secure, passkey-authenticated web application for seamless file storage and sharing, featuring
-                    AES-256 encryption at rest, drag-and-drop uploads, and secure token-based shareable links.</em></p>
+                <p><em>Passkey-authenticated web application for seamless file storage and sharing, featuring AES-256 encryption at rest, drag-and-drop uploads, and secure token-based shareable links.</em></p>
               </div>
 
-              <div class="resume-item">
-                <h4>All-in-One Hub: Bookmarks, Classifieds & More | LinkyDoo</h4>
-                <p><em>LinkyDoo is a comprehensive SEO tool that allows users to generate a wide variety of backlinks
-                    from a single platform.</em></p>
+              <div class="resume-item" data-build="timeline" data-agent="css">
+                <h4>All-in-One Hub: Bookmarks, Classifieds &amp; More | LinkyDoo</h4>
+                <p><em>Comprehensive SEO tool that allows users to generate a wide variety of backlinks from a single platform.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Guest Post Submission Platform</h4>
-                <p><em>GuestPost is a content publishing platform built using WordPress that allows users to contribute
-                    guest blog posts easily.</em></p>
+                <p><em>Content publishing platform built using WordPress that allows users to contribute guest blog posts easily.</em></p>
               </div>
 
-              <div class="resume-item">
-                <h4>Auto Filler & Bulk URL Opener Extension</h4>
-                <p><em>Auto Filler & Bulk URL Opener is a powerful Chrome and Edge extension designed to boost
-                    productivity for web users and SEO professionals. <br><br>It automates form filling, opens multiple
-                    websites
-                    with a single click, checks the indexing status of bulk URLs, and extracts URLs from all open tabs
-                    instantly.</em></p>
+              <div class="resume-item" data-build="timeline" data-agent="css">
+                <h4>Auto Filler &amp; Bulk URL Opener Extension</h4>
+                <p><em>Chrome and Edge productivity extension that automates form filling, opens multiple websites with a single click, checks bulk URL indexing status, and extracts URLs from all open tabs.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Interactive JSON-Based Story Teller with Voice Narration</h4>
-                <p><em>Story Teller is a web-based storytelling platform that delivers interactive stories stored in
-                    JSON format. <br><br>Built using HTML, CSS, and JavaScript, the project allows users to experience
-                    dynamic
-                    narratives that unfold through a combination of structured story data and user interactions.</em>
-                </p>
+                <p><em>Web-based storytelling platform delivering dynamic narratives stored in JSON format with HTML, CSS, JavaScript, and voice narration.</em></p>
               </div>
 
-              <div class="resume-item">
-                <h4>Interactive India Weather & Population Map</h4>
-                <p><em>This is an interactive web-based India map application that integrates real-time weather data and
-                    population-based visual analytics. <br><br>Built using HTML, CSS, JavaScript, and SVG, the map
-                    allows users
-                    to click on any Indian state to instantly view its current weather conditions, temperature, and a
-                    detailed multi-day weather forecast displayed below the map interface.</em></p>
+              <div class="resume-item" data-build="timeline" data-agent="css">
+                <h4>Interactive India Weather &amp; Population Map</h4>
+                <p><em>Interactive SVG-based India map integrating real-time weather data, multi-day forecasts, and population analytics per state.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Quiz Application using Java Swing</h4>
-                <p><em>A simple quiz application with 3 level of difficulty as the user progresses through the
-                    difficulty increases but if user make mistake the difficulty decreases.</em></p>
+                <p><em>Adaptive 3-level difficulty quiz application built in Java Swing where difficulty dynamically scales with user accuracy.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="css">
                 <h4>E-learning Project</h4>
-                <p><em>We have created a eLearning Website with the help of html, CSS, JS, PHP, MYSQL, bootstrap. In
-                    this website, you can sign up, login, edit your profile, forget password (send link in your mail),
-                    email verification, online compiler (API), attempt quiz, watch video courses, read courses, contact
-                    us (Api), FAQ, admin page.</em></p>
+                <p><em>Full-featured eLearning platform (HTML, CSS, JS, PHP, MySQL, Bootstrap) with auth, email verification, online compiler API, quizzes, video/reading courses, and admin panel.</em></p>
               </div>
 
-              <div class="resume-item">
+              <div class="resume-item" data-build="timeline" data-agent="ui">
                 <h4>Blood Donation</h4>
-                <p><em>A Simple blood donor finder web Application, with search for blood donor, chatting with other
-                    blood donor. Also addfeatures such as Implement of Google map in search of blood donor, RSS, BLOG,
-                    Admin Panel, Blood Camps, Chatbot, Career page.</em></p>
+                <p><em>Blood donor finder web application featuring donor search, live chat, Google Maps integration, RSS, blog, blood camps, chatbot, and admin panel.</em></p>
               </div>
             </div>
           </div>
         </div>
-
-      </div>
-    </section><!-- End My Resume Section -->
-    <hr>
-
-    <!-- <section id="shop" class="container">
-    <h2></h2>
-    
-    <div class="section-title">
-        <span>Latest Arrivals from Shop</span>
-        <h2>Latest Arrivals from Shop</h2>
-        </div>
-          
-  <div class="section-title text-center">
-    <p>Professional landing pages, WordPress plugins, and production-ready code templates.</p>
-  </div>
-    
-    <div id="product-grid" class="product-grid">
-        <p class="loading-text">Loading latest products...</p>
-    </div>
-
-    <div class="text-center mt-4">
-        <a href="https://shop.taoremtls.in/" class="btn btn-dark">View All Products</a>
-    </div>
-    
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const productGrid = document.getElementById('product-grid');
-    if (productGrid) {
-    productGrid.innerHTML = 'Your HTML content here';
-}
-    const productsApiUrl = 'https://shop.taoremtls.in/wp-json/wc/store/v1/products?per_page=4&orderby=date&order=desc';
-    const geoApiUrl = 'https://get.geojs.io/v1/ip/country.json'; // Free, HTTPS-friendly Geo API
-
-    // Use Promise.all to fetch location and products at the same time (faster)
-    Promise.all([
-        fetch(productsApiUrl).then(res => res.ok ? res.json() : []),
-        fetch(geoApiUrl).then(res => res.ok ? res.json() : { country: 'IN' }).catch(() => ({ country: 'IN' }))
-    ])
-    .then(([products, geoData]) => {
-        // 1. Determine User Country
-        const userCountry = geoData.country || 'IN'; // Default to India if check fails
-        const isOutsideIndia = userCountry !== 'IN';
-        const conversionRate = 0.012;
-
-        // Clear loading state
-        productGrid.innerHTML = ''; 
-
-        if (products.length === 0) {
-            productGrid.innerHTML = '<p>No products found.</p>';
-            return;
-        }
-
-        products.forEach(product => {
-            // 2. Image Handling
-            const imageSrc = product.images && product.images.length > 0 
-                ? product.images[0].src 
-                : 'https://shop.taoremtls.in/wp-content/uploads/2026/01/shop-Logo.jpg';
-
-            // 3. Price Calculation & Formatting
-            const minorUnit = product.prices.currency_minor_unit;
-            const rawPriceInr = parseInt(product.prices.price, 10) / Math.pow(10, minorUnit);
-            
-            let displayPrice;
-
-            if (isOutsideIndia) {
-                // Convert INR to USD
-                const priceUsd = rawPriceInr * conversionRate;
-                displayPrice = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD'
-                }).format(priceUsd);
-            } else {
-                // Keep as INR
-                displayPrice = new Intl.NumberFormat('en-IN', {
-                    style: 'currency',
-                    currency: 'INR'
-                }).format(rawPriceInr);
-            }
-
-            // 4. Other Data
-            const addToCartUrl = `https://shop.taoremtls.in/?add-to-cart=${product.id}`;
-            const shortDesc = product.short_description || ''; 
-
-            // 5. HTML Template
-            const productHTML = `
-                <div class="product-card">
-                    <a href="${product.permalink}" class="product-image-wrapper">
-                        <img src="${imageSrc}" alt="${product.name}" loading="lazy">
-                    </a>
-                    
-                    <div class="product-details">
-                        <a href="${product.permalink}" class="product-title">${product.name}</a>
-                        
-                        <div class="product-short-desc">${shortDesc}</div>
-
-                        <div class="product-price">${displayPrice}</div>
-                        
-                        <a href="${addToCartUrl}" class="btn-add-to-cart">Add to Cart</a>
-                    </div>
-                </div>
-            `;
-            
-            productGrid.insertAdjacentHTML('beforeend', productHTML);
-        });
-    })
-    .catch(error => {
-        console.error('Error loading shop data:', error);
-        productGrid.innerHTML = '<p>Unable to load products at this time.</p>';
-    });
-});
-</script>
-</section> -->
-
-
-    <!-- <hr>-->
-    <section id="blogs" class="container">
-      <div class="section-title">
-        <span>Latest from the Blog</span>
-        <h2>Latest from the Blog</h2>
-      </div>
-
-      <div class="section-title text-center">
-        <p>Explore my latest deep-dives into Artificial Intelligence, software development, and tomorrow's tech
-          breakthroughs.</p>
-      </div>
-
-      <div class="row g-4" id="blog-teasers">
-        <div class="col-12 text-center my-5" id="blog-loading">
-          <div class="spinner-border text-primary" role="status"></div>
-          <p class="mt-3" style="color: var(--text-color);">Loading latest articles...</p>
-        </div>
-      </div>
-
-      <div class="text-center mt-5" data-aos="fade-up">
-        <a href="https://ltdeveloperblogs.github.io/" class="btn btn-primary px-4 py-2 rounded-pill fw-bold">
-          View All Articles
-        </a>
-      </div>
       </div>
     </section>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const container = document.getElementById("blog-teasers");
-        const loading = document.getElementById("blog-loading");
+    <hr class="build-hr">
 
-        // Hugo automatically generates an RSS feed at this URL
-        const rssUrl = "https://ltdeveloperblogs.github.io/posts/index.xml";
+    <!-- ======= Latest from the Blog Section ======= -->
+    <section id="blogs" class="blogs-section">
+      <div class="container">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='blogs'&gt;">
+          <span>Latest from the Blog</span>
+          <h2>Latest from the Blog</h2>
+          <p>Deep-dives into Artificial Intelligence, software engineering, and tomorrow's tech breakthroughs</p>
+        </div>
 
-        fetch(rssUrl)
-          .then(response => {
-            if (!response.ok) throw new Error("Network response was not ok");
-            return response.text();
-          })
-          .then(str => new window.DOMParser().parseFromString(str, "text/xml"))
-          .then(data => {
-            const items = data.querySelectorAll("item");
-            loading.style.display = "none"; // Hide the loader
+        <div class="row g-4" id="blog-teasers">
+          <div class="col-12 text-center my-5" id="blog-loading">
+            <div class="spinner-border text-info" role="status"></div>
+            <p class="mt-3">Loading latest articles...</p>
+          </div>
+        </div>
 
-            // Limit to exactly 6 posts
-            const maxPosts = Math.min(items.length, 6);
+        <div class="text-center mt-5">
+          <a href="https://ltdeveloperblogs.github.io/" target="_blank" class="btn hero-btn-primary px-4 py-2 rounded-pill fw-bold">
+            View All Articles <i class="bi bi-arrow-up-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
 
-            for (let i = 0; i < maxPosts; i++) {
-              const el = items[i];
-              const title = el.querySelector("title")?.textContent || "Untitled Article";
-              const link = el.querySelector("link")?.textContent || "#";
+    <hr class="build-hr">
 
-              // Extract description and strip out any raw HTML tags
-              let description = el.querySelector("description")?.textContent || "";
-              let cleanText = description.replace(/(<([^>]+)>)/gi, "").replace(/&nbsp;/gi, " ");
+    <!-- ======= Internship Section ======= -->
+    <section id="internship-main" class="internship-main">
+      <div class="container">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='internship-main'&gt;">
+          <span>Internship</span>
+          <h2>Internship</h2>
+          <p>Hands-on industry experience across SEO, WordPress architecture, and global e-commerce</p>
+        </div>
 
-              cleanText = cleanText.trim();
-
-              // FIXED: Removed the bad spaces injected by the formatter
-              cleanText = cleanText.replace(/^Introduction[\s\S]*?(?:-->|->|==>|=>|&gt;|>|:|—|–|-)\s*/i, "");
-              cleanText = cleanText.replace(/^Introduction\s*/i, "");
-              cleanText = cleanText.trim();
-
-              const plainTextDesc = cleanText.substring(0, 110) + "...";
-
-              // --- SMART IMAGE EXTRACTOR ---
-              const cleanLink = link.replace(/\/$/, "");
-              const slug = cleanLink.substring(cleanLink.lastIndexOf('/') + 1);
-              const imageSrc = `https://ltdeveloperblogs.github.io/images/${slug}.jpg`;
-              const fallbackImage = "https://placehold.co/600x400/1a1a1a/0d6efd?text=Tech+Article";
-
-              // Calculate delay for AOS animation (100, 200, 300)
-              let delay = ((i % 3) + 1) * 100;
-
-              const cardHTML = `
-            <div class="col-lg-4 col-md-6 col-sm-12" data-aos="zoom-in" data-aos-delay="${delay}">
-              <div class="card h-100 shadow-sm border-0" style="background: var(--bg-color); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-                <a href="${link}" target="_blank" style="display: block; overflow: hidden;">
-                  <img src="${imageSrc}" onerror="this.onerror=null;this.src='${fallbackImage}';" class="card-img-top w-100" alt="${title}" style="height: 220px; object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                </a>
-                <div class="card-body d-flex flex-column p-4">
-                  <h5 class="card-title fw-bold mb-3" style="font-size: 1.15rem; line-height: 1.4;">
-                    <a href="${link}" target="_blank" style="color: var(--text-color); text-decoration: none;">${title}</a>
-                  </h5>
-                  <p class="card-text mb-4" style="font-size: 0.95rem; color: #888;">${plainTextDesc}</p>
-                  <div class="mt-auto">
-                    <a href="${link}" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-4 py-2 fw-semibold">Read More</a>
-                  </div>
+        <div id="internship-container" class="d-flex flex-column gap-4">
+          <!-- 7Star MedTech -->
+          <article class="internship-card glass-panel" data-build="card" data-tag="&lt;article class='internship-card'&gt;">
+            <div class="intern-header">
+              <div class="intern-logo-wrap">
+                <img src="assets/img/7star_medtech_logo.png" alt="7Star MedTech Logo" class="internship-logo">
+              </div>
+              <div class="intern-head-info">
+                <h3>SEO Intern <span>@ 7Star MedTech</span></h3>
+                <div class="intern-badges">
+                  <span class="intern-pill"><i class="bi bi-calendar3"></i> Feb 10, 2025 – May 10, 2025</span>
+                  <span class="intern-pill"><i class="bi bi-geo-alt-fill"></i> Sector 133, Noida, UP</span>
                 </div>
               </div>
             </div>
-          `;
-              container.insertAdjacentHTML("beforeend", cardHTML);
-            }
-          })
-          .catch(error => {
-            console.error("Error fetching Hugo RSS:", error);
-            loading.innerHTML = `<p class="text-danger fw-bold">Unable to load the latest articles at this time.</p>`;
-          });
-      });
-    </script>
-    <hr>
 
-    <section id="internship-main" class="internship-main">
-      <div class="container">
-        <div class="section-title" data-aos="fade-up">
-          <span>Internship</span>
-          <h2>Internship</h2>
-          <!-- <p>Sit sint consectetur velit quisquam cupiditate impedit suscipit alias</p> -->
-        </div>
-        <div class="row">
-          <div id="internship-container" class="align-items-center">
-            <div class="row internship-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="col-md-3">
-                <img src="assets/img/7star_medtech_logo.png" alt="7Star MedTech Logo" class="internship-logo">
-              </div>
-              <div class="col-md-9">
-                <h3>SEO Intern at <strong>7Star MedTech</strong></h3>
-                <p><strong>Duration:</strong> February 10, 2025 - May 10, 2025</p>
-                <p><strong>Location:</strong> ATS Bouquet, Sector 133, Noida, UttarPradesh</p>
-
-                <h4><b>Key Responsibilities</b></h4>
+            <div class="intern-grid">
+              <div class="intern-col">
+                <h4><i class="bi bi-check2-circle"></i> Key Responsibilities</h4>
                 <ul>
                   <li>Conducted competitor analysis to identify market trends and opportunities.</li>
                   <li>Performed comprehensive keyword research to optimize website visibility.</li>
-                  <li>Generated a ranking sheet to track project performance and SEO improvements.</li>
-                  <li>Built high-quality backlinks to strengthen domain authority and search engine ranking.</li>
-                  <li>Managed on-page off-page, and technical SEO strategies for various web assets.</li>
-                  <li>Handled local business SEO operations within Google My Business (GMB).</li>
-                  <li>Published SEO-optimized blogs and FYI pages to enhance online content strategy.</li>
-                  <li>Created structured schema markup to improve search engine understanding and indexing.</li>
+                  <li>Generated ranking sheets to track project performance and SEO improvements.</li>
+                  <li>Built high-quality backlinks to strengthen domain authority and rankings.</li>
+                  <li>Managed on-page, off-page, and technical SEO strategies across web assets.</li>
+                  <li>Handled local business SEO within Google My Business (GMB) and published SEO blogs.</li>
+                  <li>Created structured schema markup to improve crawlability and indexing.</li>
                 </ul>
-
-                <h4><b>Projects & Achievements</b></h4>
+              </div>
+              <div class="intern-col">
+                <h4><i class="bi bi-trophy-fill"></i> Projects &amp; Achievements</h4>
                 <ul>
                   <li>Successfully optimized website performance, leading to increased organic traffic.</li>
                   <li>Improved local search rankings through effective GMB management.</li>
@@ -713,44 +447,46 @@ document.addEventListener("DOMContentLoaded", function() {
                   <li>Implemented technical SEO enhancements, reducing crawl errors and indexing issues.</li>
                 </ul>
 
-                <h4><b>Skills Gained</b></h4>
-                <ul>
-                  <li><strong>Technical:</strong> SEO Optimization, Competitor Analysis, Keyword Research, Backlink
-                    Building, Google My Business (GMB), Schema Markup, Technical SEO</li>
-                  <li><strong>Tools Used:</strong> GoDaddy Website Builder, Elementor, Rank Math SEO Plugin, Yoast SEO
-                    Plugin</li>
-                  <li><strong>Soft Skills:</strong> Analytical Thinking, Strategic Planning, Problem-Solving, Time
-                    Management</li>
-                  <li><strong>Industry Insights:</strong> Search Engine Optimization Best Practices, Local SEO
-                    Management, Digital Content Strategy</li>
-                </ul>
+                <h4 class="mt-3"><i class="bi bi-tools"></i> Skills &amp; Tools</h4>
+                <div class="intern-tags">
+                  <span>Technical SEO</span><span>Keyword Research</span><span>Backlink Building</span>
+                  <span>Schema Markup</span><span>Google My Business</span><span>Elementor</span>
+                  <span>Rank Math</span><span>Yoast SEO</span><span>GoDaddy Builder</span>
+                </div>
               </div>
             </div>
-            <hr>
-            <div class="row internship-card" data-aos="fade-up" data-aos-delay="200">
-              <div class="col-md-3">
+          </article>
+
+          <!-- Force Friction AI -->
+          <article class="internship-card glass-panel" data-build="card" data-tag="&lt;article class='internship-card'&gt;">
+            <div class="intern-header">
+              <div class="intern-logo-wrap">
                 <img src="assets/img/forcefriction_logo.png" alt="Force Friction AI Logo" class="internship-logo">
               </div>
-              <div class="col-md-9">
-                <h3>WordPress Developer at <strong>Force Friction AI</strong></h3>
-                <p><strong>Duration:</strong> June 5, 2025 - July 16, 2026</p>
-                <p><strong>Location:</strong> Remote Internship</p>
+              <div class="intern-head-info">
+                <h3>WordPress Developer <span>@ Force Friction AI</span></h3>
+                <div class="intern-badges">
+                  <span class="intern-pill"><i class="bi bi-calendar3"></i> Jun 5, 2025 – Jul 16, 2026</span>
+                  <span class="intern-pill"><i class="bi bi-globe2"></i> Remote Internship</span>
+                </div>
+              </div>
+            </div>
 
-                <h4><b>Key Responsibilities</b></h4>
+            <div class="intern-grid">
+              <div class="intern-col">
+                <h4><i class="bi bi-check2-circle"></i> Key Responsibilities</h4>
                 <ul>
-                  <li>Managed and maintained the company’s WordPress website for performance and reliability.</li>
-                  <li>Integrated international payment gateways such as PayPal and Razorpay for global transactions.
-                  </li>
-                  <li>Customized themes and plugins to align with branding, accessibility, and user experience goals.
-                  </li>
+                  <li>Managed and maintained the company’s WordPress website for speed and uptime.</li>
+                  <li>Integrated international payment gateways (PayPal and Razorpay) for global transactions.</li>
+                  <li>Customized themes and plugins to align with branding, accessibility, and UX goals.</li>
                   <li>Optimized website responsiveness across devices and browsers.</li>
                   <li>Configured secure form handling with reCAPTCHA, SMTP, and autoresponse logic.</li>
                   <li>Implemented SEO-friendly URL structures, sitemaps, and metadata within WordPress.</li>
-                  <li>Addressed plugin conflicts, database issues, and deployment bugs with swift troubleshooting.</li>
-                  <li>Collaborated on content strategy using Elementor and custom modules.</li>
+                  <li>Troubleshot plugin conflicts, database issues, and deployment bugs with reusable Elementor modules.</li>
                 </ul>
-
-                <h4><b>Projects & Achievements</b></h4>
+              </div>
+              <div class="intern-col">
+                <h4><i class="bi bi-trophy-fill"></i> Projects &amp; Achievements</h4>
                 <ul>
                   <li>Enabled seamless international payments supporting multiple currencies and card types.</li>
                   <li>Resolved compatibility issues across critical plugins, improving uptime and UX.</li>
@@ -758,498 +494,235 @@ document.addEventListener("DOMContentLoaded", function() {
                   <li>Built reusable components that accelerated future page creation and updates.</li>
                 </ul>
 
-                <h4><b>Skills Gained</b></h4>
-                <ul>
-                  <li><strong>Technical:</strong> WordPress Development, Payment Gateway Integration, Theme & Plugin
-                    Customization, SMTP & reCAPTCHA, Responsive Design</li>
-                  <li><strong>Tools Used:</strong> Elementor, PayPal API, Razorpay, PHP & MySQL</li>
-                  <li><strong>Soft Skills:</strong> Attention to Detail, Client Collaboration, Adaptability,
-                    Self-Management</li>
-                  <li><strong>Industry Insights:</strong> Secure Payment Workflows, User Experience in Web Systems,
-                    Mobile-First Design Philosophy</li>
-                </ul>
+                <h4 class="mt-3"><i class="bi bi-tools"></i> Skills &amp; Tools</h4>
+                <div class="intern-tags">
+                  <span>WordPress</span><span>PayPal API</span><span>Razorpay</span>
+                  <span>Elementor</span><span>PHP &amp; MySQL</span><span>SMTP &amp; reCAPTCHA</span>
+                  <span>Theme Customization</span><span>Responsive UI</span>
+                </div>
               </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="build-hr">
+
+    <!-- ======= My Project Section (10 Projects) ======= -->
+    <section id="project" class="services">
+      <div class="container">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='project'&gt;">
+          <span>My Project</span>
+          <h2>My Project</h2>
+          <p>10 featured full-stack, AI, security, and interactive web modules</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/coding-battle.webp" alt="EduBattle Arena coding platform created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="https://coding-battle-one.vercel.app/" target="_blank">EduBattle Arena: Real-Time Coding Platform</a></h4>
+              <p class="description">A full-stack MERN application enabling live 1v1 multiplayer coding battles and proctored educational assessments. Features include Socket.io telemetry, dynamic matchmaking, anti-cheat locks, and secure code compilation.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="css" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/secureVault.png" alt="Secure Passkey Vault created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="https://uploadgo.luckytaorem.epizy.com/" target="_blank">Secure Passkey Vault: Encrypted File Sharing</a></h4>
+              <p class="description">A robust, secure file-sharing platform featuring fast passkey authentication, server-side AES-256 encryption to safely store all file types, an interactive drag-and-drop interface, and encrypted URL tokens for safe sharing.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/linkyDoo.webp" alt="LinkyDoo SEO backlinks site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title">All-in-One Hub: Bookmarks, Classifieds &amp; More | LinkyDoo</h4>
+              <p class="description">LinkyDoo is an all-in-one SEO tool for creating and managing high-quality backlinks—covering social bookmarking, classifieds, business listings, article submissions, and profiles—all from a single dashboard.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="css" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/guestPost.webp" alt="GuestPost site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title">Guest Post Submission Platform</h4>
+              <p class="description">GuestPost is a WordPress-powered platform that lets users easily publish guest blogs, boosting engagement through guided posting and built-in SEO tools.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/autoFiller.webp" alt="AutoFiller Extension created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="https://luckytaorem.github.io/projects/autofiller/" target="_blank">Auto Filler &amp; Bulk URL Opener Extension</a></h4>
+              <p class="description">Auto Filler &amp; Bulk URL Opener is a productivity extension for Chrome and Edge that automates form inputs, opens multiple links at once, checks indexing status, and extracts all active URLs—streamlining workflows for SEOs and marketers.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="css" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/indiaMap.webp" alt="Interactive India map site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="https://luckytaorem.github.io/indiaMap/" target="_blank">Interactive India Weather &amp; Population Map</a></h4>
+              <p class="description">India Weather Map is an interactive SVG-based application that visualizes real-time weather and population insights. Users can click any state to view current conditions and multi-day forecasts.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/storyTeller.webp" alt="Interactive Story site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="https://luckytaorem.github.io/storyTeller/" target="_blank">Interactive JSON-Based Story Teller with Voice Narration</a></h4>
+              <p class="description">Story Teller is an interactive web platform that presents dynamic narratives using structured JSON story data and responsive user-driven flow—crafted with HTML, CSS, and JavaScript.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="css" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/majorproject.webp" alt="Blood Donation web app created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="http://majorproject.epizy.com" target="_blank">Blood Donation</a></h4>
+              <p class="description">A blood donor finder web application with donor search, live chatting, Google Maps integration, RSS, blog, admin panel, blood camps, chatbot, and career page.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="ui" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/elearning.webp" alt="E-Program elearning site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="http://eprogram.luckytaorem.epizy.com/" target="_blank">E-Program</a></h4>
+              <p class="description">eLearning Website with sign up, login, edit profile, password reset via email, email verification, online compiler API, quizzes, video courses, reading courses, contact API, FAQ, and admin page.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+            <div class="icon-box" data-build="card" data-agent="css" data-tag="&lt;div class='project-card'&gt;">
+              <div class="project-thumb"><img src="assets/img/wordpress.webp" alt="Socialky WordPress site created By Taorem Lucky Singh" loading="lazy"></div>
+              <h4 class="title"><a href="http://wordpress.luckytaorem.epizy.com" target="_blank">Socialky</a></h4>
+              <p class="description">A social media site built with WordPress where users can post, send friend requests, follow people, create and join groups, participate in forums and discussions, and view timelines.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <hr>
 
-    <!-- ======= My Project Section ======= -->
-    <section id="project" class="services">
-      <div class="container">
+    <hr class="build-hr">
 
-        <div class="section-title" data-aos="fade-up">
-          <span>My Project</span>
-          <h2>My Project</h2>
-          <p>I have worked on these projects</p>
-        </div>
-
-        <div class="row">
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="300">
-            <div class="icon-box">
-              <div><img src="assets/img/coding-battle.webp" style="width:100%; height:60%; object-fit: cover;"
-                  alt="EduBattle Arena coding platform created By Taorem Lucky Singh"></div>
-              <br>
-              <h4 class="title">
-                <a href="https://coding-battle-one.vercel.app/" target="_blank">
-                  EduBattle Arena: Real-Time Coding Platform
-                </a>
-              </h4>
-              <p class="description">A full-stack MERN application enabling live 1v1 multiplayer coding battles and
-                proctored educational assessments. Features include Socket.io telemetry, dynamic matchmaking, anti-cheat
-                locks, and secure code compilation.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="200">
-            <div class="icon-box">
-              <div><img src="assets/img/secureVault.png" style="width:100%; height:60%; object-fit: cover;"
-                  alt="secure file upload sharing app created By Taorem Lucky Singh"></div>
-              <br>
-              <h4 class="title">
-                <a href="https://uploadgo.luckytaorem.epizy.com/" target="_blank">
-                  Secure Passkey Vault: Encrypted File Sharing
-                </a>
-              </h4>
-              <p class="description">A robust, secure file-sharing platform featuring fast passkey authentication,
-                server-side AES-256 encryption to safely store all file types, an interactive drag-and-drop interface,
-                and encrypted URL tokens for safe sharing.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="100">
-            <!-- <a href="https://luckytaorem.github.io/linkydoo/" target="_blank"> -->
-            <div class="icon-box">
-              <div><img src="assets/img/linkyDoo.webp" style="width:100%; height:60%;"
-                  alt="backlings site created By Taorem Lucky Singh"></div>
-              <br>
-              <h4 class="title">
-                <!-- <a href="https://luckytaorem.github.io/linkydoo/" target="_blank"> -->
-                All-in-One Hub: Bookmarks, Classifieds & More | LinkyDoo
-                <!-- </a> -->
-              </h4>
-              <p class="description">LinkyDoo is an all-in-one SEO tool for creating and managing high-quality
-                backlinks—covering social bookmarking, classifieds, business listings, article submissions, and
-                profiles—all from a single dashboard.</p>
-            </div>
-            <!-- </a> -->
-          </div>
-
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="200">
-            <!-- <a href="https://guestpost.taoremtls.in/" target="_blank"> -->
-            <div class="icon-box">
-              <div><img src="assets/img/guestPost.webp" style="width:100%; height:60%;"
-                  alt="GuestPost site created By Taorem Lucky Singh"></div>
-              <br>
-              <h4 class="title">
-                <!-- <a href="https://guestpost.taoremtls.in/" target="_blank"> -->
-                Guest Post Submission Platform
-                <!-- </a> -->
-              </h4>
-              <p class="description">GuestPost is a WordPress-powered platform that lets users easily publish guest
-                blogs, boosting engagement through guided posting and built-in SEO tools.</p>
-            </div>
-            <!-- </a> -->
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="300">
-            <a href="https://luckytaorem.github.io/projects/autofiller/" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/autoFiller.webp" style="width:100%; height:60%;"
-                    alt="AutoFiller Extension created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="https://luckytaorem.github.io/projects/autofiller/" target="_blank">Auto
-                    Filler & Bulk URL Opener Extension</a></h4>
-                <p class="description">Auto Filler & Bulk URL Opener is a productivity extension for Chrome and Edge
-                  that automates form inputs, opens multiple links at once, checks indexing status, and extracts all
-                  active URLs—streamlining workflows for SEOs, marketers, and multitaskers.</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="100">
-            <a href="https://luckytaorem.github.io/indiaMap/" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/indiaMap.webp" style="width:100%; height:60%;"
-                    alt="Interactive India map site created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="https://luckytaorem.github.io/indiaMap/" target="_blank">Interactive India
-                    Weather & Population Map</a></h4>
-                <p class="description">India Weather Map is an interactive SVG-based application that visualizes
-                  real-time weather and population insights. Users can click any state to view current conditions and
-                  multi-day forecasts—powered by dynamic data and responsive front-end tech.</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="200">
-            <a href="https://luckytaorem.github.io/storyTeller/" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/storyTeller.webp" style="width:100%; height:60%;"
-                    alt="Interactive Story site created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="https://luckytaorem.github.io/storyTeller/" target="_blank">Interactive
-                    JSON-Based Story Teller with Voice Narration</a></h4>
-                <p class="description">Story Teller is an interactive web platform that presents dynamic narratives
-                  using structured JSON story data and responsive user-driven flow—crafted with HTML, CSS, and
-                  JavaScript.</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="300">
-            <a href="http://majorproject.epizy.com" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/majorproject.webp" style="width:100%; height:60%;"
-                    alt="Diploma majorproject site created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="http://majorproject.epizy.com" target="_blank">Blood Donation</a></h4>
-                <p class="description">A Simple blood donor finder web Application, with search for blood donor,
-                  chatting with other blood donor. Also addfeatures such as Implement of Google map in search of blood
-                  donor, RSS, BLOG, Admin Panel, Blood Camps, Chatbot, Career page.</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="100">
-            <a href="http://eprogram.luckytaorem.epizy.com/" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/elearning.webp" style="width:100%; height:60%;"
-                    alt="elearning site created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="http://eprogram.luckytaorem.epizy.com/" target="_blank">E-Program</a></h4>
-                <p class="description">eLearning Website with sign up, login, edit your profile, forget password (send
-                  link in your mail), email verification, online compiler (API), attempt quiz, watch video courses, read
-                  courses, contact us (Api), FAQ, admin page.</p>
-              </div>
-            </a>
-          </div>
-
-          <div class="col-md-6 col-lg-4 d-flex align-items-stretch mb-5 " data-aos="zoom-in" data-aos-delay="200">
-            <a href="http://wordpress.luckytaorem.epizy.com" target="_blank">
-              <div class="icon-box">
-                <div><img src="assets/img/wordpress.webp" style="width:100%; height:60%;"
-                    alt="my wordpress site created By Taorem Lucky Singh"></div>
-                <br>
-                <h4 class="title"><a href="http://wordpress.luckytaorem.epizy.com" target="_blank">Socialky</a></h4>
-                <p class="description">It is a social media site created by wordpress. You can post, send friend
-                  request, follow people, create and join group, forums, discussions, view other's timeline.</p>
-              </div>
-            </a>
-          </div>
-
-        </div>
-    </section><!-- End My Services Section -->
-
-    <hr>
-
-    <!-- <section id="play-games" class="container">
-      <div class="section-title">
-        <span>Play Games</span>
-        <h2>Play Games</h2>
-        </div>
-        
-         <div class="section-title text-center">
-    <p>Tap. Think. Escape. Repeat. Play free browser-based games built for curious minds and sharp reflexes.</p>
-  </div>
-        
-        <div class="game-list" id="gameContainer"></div>
-        
-        <div class="text-center mt-4">
-    <a href="https://blogs.taoremtls.in/games/" class="btn btn-dark btn-lg">
-       Explore All Games
-    </a>
-  </div>
-
-    </section>
-
-    <hr> -->
-
+    <!-- ======= GitHub Projects Section ======= -->
     <section id="github" class="services">
       <div class="container">
-        <div class="section-title text-center">
+        <div class="section-title text-center" data-build="header" data-tag="&lt;section id='github'&gt;">
+          <span>Open Source</span>
           <h2>GitHub Projects</h2>
-          <p>Explore my latest open-source contributions and repositories.</p>
+          <p>Explore my latest open-source contributions and repositories</p>
         </div>
 
         <div class="row mb-5 justify-content-center">
           <div class="col-lg-10 text-center">
-            <h4 class="mb-3" style="color: var(--text-color);">My Coding Activity</h4>
-            <!-- This automatically fetches your live GitHub commits! -->
-            <img src="https://ghchart.rshah.org/00f3ff/LuckyTaorem" alt="Lucky's Github Chart"
-              style="width: 100%; max-width: 800px; border-radius: 8px; padding: 15px; background: rgba(255,255,255,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <div class="github-chart-card glass-panel p-4" data-build="card" data-agent="ui" data-tag="&lt;canvas id='github-activity'&gt;">
+              <h4 class="mb-3">My Coding Activity</h4>
+              <img src="https://ghchart.rshah.org/00f3ff/LuckyTaorem" alt="Lucky's GitHub Contribution Chart" class="github-chart-img">
+            </div>
           </div>
         </div>
 
-        <div id="output" class="row">
-        </div>
+        <div id="output" class="row g-4"></div>
 
-        <nav aria-label="Page navigation">
+        <nav aria-label="GitHub Repositories Pagination">
           <ul class="pagination" id="pagination"></ul>
         </nav>
       </div>
     </section>
 
+    <hr class="build-hr">
 
-    <!-- ======= My Portfolio Section ======= -->
+    <!-- ======= Certifications Section ======= -->
     <section id="certificate" class="portfolio">
       <div class="container">
-        <div class="section-title text-center">
+        <div class="section-title text-center" data-build="header" data-tag="&lt;section id='certificate'&gt;">
           <span>Credentials</span>
-          <h2>Certifications & Awards</h2>
-          <p>Highlights of my professional technical certifications.</p>
+          <h2>Certifications &amp; Awards</h2>
+          <p>Highlights of my professional technical certifications</p>
         </div>
 
         <div id="cert-grid" class="row g-4">
           <div class="col-12 text-center mt-5">
-            <div class="spinner-border text-primary" role="status"></div>
-            <p>Loading Certificates...</p>
+            <div class="spinner-border text-info" role="status"></div>
+            <p class="mt-2">Loading Certificates...</p>
           </div>
         </div>
 
         <div id="cert-pagination" class="pagination-wrapper"></div>
-
       </div>
     </section>
 
+    <!-- Certificate Modal -->
     <div id="certModal" class="modal">
-      <span class="close-modal" onclick="closeModal()">×</span>
-      <div class="modal-content-wrapper" style="width: 100%; max-width: 900px; padding: 20px;">
-        <h3 id="modalCaption" style="color:#fff; text-align:center; margin-bottom:15px;"></h3>
-        <div id="modalBody" style="display: flex; justify-content: center; width: 100%;"></div>
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <div class="modal-content-wrapper">
+        <h3 id="modalCaption"></h3>
+        <div id="modalBody"></div>
       </div>
     </div>
 
-    <script>
-      // --- CONFIGURATION ---
-      const scriptURL = 'https://script.google.com/macros/s/AKfycbz21ELFx5cgchi3FL0D3tApHphRKk9AEvyuAZ6iSb-lm70vK87GU-PIW13N2FaFK-kiPw/exec';
-      const itemsPerPage = 6;
-
-      // --- STATE VARIABLES ---
-      let allCertificates = [];
-      let currentPage = 1;
-
-      // 1. FETCH DATA
-      function fetchCertificates() {
-        const container = document.getElementById('cert-grid');
-
-        fetch(scriptURL)
-          .then(response => response.json())
-          .then(data => {
-            allCertificates = data;
-
-            if (allCertificates.length === 0) {
-              container.innerHTML = '<p class="text-center">No certificates found.</p>';
-              return;
-            }
-
-            // Render the first page
-            renderPage(1);
-          })
-          .catch(error => {
-            console.error('Error:', error);
-            container.innerHTML = `<p class="text-center text-danger">Failed to load certificates.</p>`;
-          });
-      }
-
-      // 2. RENDER GRID
-      function renderPage(page) {
-        const container = document.getElementById('cert-grid');
-        currentPage = page;
-
-        const startIndex = (page - 1) * itemsPerPage;
-        const endIndex = startIndex + itemsPerPage;
-
-        const pageItems = allCertificates.slice(startIndex, endIndex);
-
-        let output = '';
-
-        // ADDED 'index' here!
-        pageItems.forEach((cert, index) => {
-          const thumbSrc = `https://drive.google.com/thumbnail?id=${cert.id}&sz=w500`;
-
-          let modalContent = '';
-          if (cert.mime.includes("pdf")) {
-            modalContent = `https://drive.google.com/file/d/${cert.id}/preview`;
-          } else {
-            modalContent = `https://drive.google.com/uc?export=view&id=${cert.id}`;
-          }
-
-          const date = new Date(cert.created).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-
-          // Now index exists, so this math works perfectly
-          let delay = (index % 3 + 1) * 100;
-
-          output += `
-            <div class="col-lg-4 col-md-6 col-sm-12" data-aos="zoom-in" data-aos-delay="${delay}">
-                <div class="cert-card" onclick="openModal('${modalContent}', '${cert.name}', '${cert.mime}')">
-                    <div class="cert-img-wrapper">
-                        <img src="${thumbSrc}" alt="${cert.name}" loading="lazy" onerror="this.src='https://placehold.co/500?text=No+Preview'">
-                        <div class="cert-overlay">
-                            <i class="bi bi-eye-fill" style="color:#fff; font-size:2rem;"></i>
-                        </div>
-                    </div>
-                    <div class="cert-body">
-                        <h5>${cert.name}</h5>
-                        <p class="cert-issuer">${cert.description}</p>
-                        <span class="cert-date">Uploaded: ${date}</span>
-                    </div>
-                </div>
-            </div>
-            `;
-        });
-
-        container.innerHTML = output;
-
-        // Render pagination buttons
-        setupPagination();
-      }
-
-      // 3. RENDER PAGINATION (UPDATED ID HERE)
-      function setupPagination() {
-        // CHANGED: targeting 'cert-pagination' instead of 'pagination'
-        const wrapper = document.getElementById('cert-pagination');
-        wrapper.innerHTML = "";
-
-        const pageCount = Math.ceil(allCertificates.length / itemsPerPage);
-
-        if (pageCount < 2) return;
-
-        // PREVIOUS BUTTON
-        const prevBtn = document.createElement('button');
-        prevBtn.innerText = 'Prev';
-        prevBtn.classList.add('page-btn');
-        if (currentPage === 1) prevBtn.disabled = true;
-        prevBtn.addEventListener('click', () => renderPage(currentPage - 1));
-        wrapper.appendChild(prevBtn);
-
-        // NUMBER BUTTONS
-        for (let i = 1; i <= pageCount; i++) {
-          const btn = document.createElement('button');
-          btn.innerText = i;
-          btn.classList.add('page-btn');
-          if (i === currentPage) btn.classList.add('active');
-
-          btn.addEventListener('click', () => renderPage(i));
-          wrapper.appendChild(btn);
-        }
-
-        // NEXT BUTTON
-        const nextBtn = document.createElement('button');
-        nextBtn.innerText = 'Next';
-        nextBtn.classList.add('page-btn');
-        if (currentPage === pageCount) nextBtn.disabled = true;
-        nextBtn.addEventListener('click', () => renderPage(currentPage + 1));
-        wrapper.appendChild(nextBtn);
-      }
-
-      // --- MODAL LOGIC ---
-      const modal = document.getElementById("certModal");
-      const modalCaption = document.getElementById("modalCaption");
-      const modalBody = document.getElementById("modalBody");
-
-      function openModal(contentUrl, title, mimeType) {
-        modal.classList.add('active');
-        modalCaption.innerText = title;
-        document.body.style.overflow = "hidden";
-
-        if (mimeType && mimeType.includes("pdf")) {
-          modalBody.innerHTML = `<iframe src="${contentUrl}" width="100%" height="100%" style="border:none; height:80vh; border-radius:8px;"></iframe>`;
-        } else {
-          modalBody.innerHTML = `<img src="${contentUrl}" style="max-width:100%; max-height:80vh; border-radius:8px; box-shadow:0 0 20px rgba(0,0,0,0.5);">`;
-        }
-      }
-
-      function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = "auto";
-        modalBody.innerHTML = "";
-      }
-
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === "Escape" && modal.classList.contains('active')) closeModal();
-      });
-
-      fetchCertificates();
-    </script>
+    <hr class="build-hr">
 
     <!-- ======= Contact Me Section ======= -->
     <section id="contact" class="contact">
       <div class="container">
-
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title" data-build="header" data-tag="&lt;section id='contact'&gt;">
           <span>Contact Me</span>
           <h2>Contact Me</h2>
-          <p>Have any questions?</p>
-          <a aria-label="Chat on WhatsApp" href="https://wa.me/9362657944"> <img alt="Chat on WhatsApp"
-              src="assets/img/WhatsAppButtonGreenSmall.webp" />
+          <p>Have any questions or a project in mind?</p>
+          <a aria-label="Chat on WhatsApp" href="https://wa.me/9362657944" class="d-inline-block mt-3">
+            <img alt="Chat on WhatsApp" src="assets/img/WhatsAppButtonGreenSmall.webp" />
           </a>
         </div>
 
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
-
-            <div class="row">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="row g-4">
               <div class="col-md-12">
-                <div class="info-box">
+                <div class="info-box glass-panel" data-build="card" data-agent="ui" data-tag="&lt;div class='social-box'&gt;">
                   <i class="bx bx-share-alt"></i>
                   <h3>Social Profiles</h3>
                   <div class="social-links">
-                    <a href="https://x.com/taorem_lucky" class="x"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                        height="16" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16">
-                        <path
-                          d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
-                      </svg></a>
-                    <a href="https://www.facebook.com/luckytaorem5/" class="facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://www.instagram.com/____taorem/" class="instagram"><i
-                        class="bi bi-instagram"></i></a>
-                    <a href="https://github.com/LuckyTaorem" class="github"><i class="bi bi-github"></i></a>
-                    <a href="https://www.linkedin.com/in/luckytaorem5/" class="linkedin"><i
-                        class="bi bi-linkedin"></i></a>
+                    <a href="https://x.com/taorem_lucky" class="x" aria-label="Twitter X">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                      </svg>
+                    </a>
+                    <a href="https://www.facebook.com/luckytaorem5/" class="facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/____taorem/" class="instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://github.com/LuckyTaorem" class="github" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/luckytaorem5/" class="linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                   </div>
                 </div>
               </div>
               <div class="col-md-6">
-                <div class="info-box mt-4">
+                <div class="info-box glass-panel" data-build="card" data-agent="css" data-tag="&lt;div class='email-box'&gt;">
                   <i class="bx bx-envelope"></i>
                   <h3>Email Me</h3>
-                  <p><a style="color:inherit;" href="mailto:luckytaorem5@gmail.com"
-                      class="email">luckytaorem5@gmail.com</a></p>
+                  <p><a href="mailto:luckytaorem5@gmail.com" class="email">luckytaorem5@gmail.com</a></p>
                 </div>
               </div>
               <div class="col-md-6">
-                <div class="info-box mt-4">
+                <div class="info-box glass-panel" data-build="card" data-agent="ui" data-tag="&lt;div class='phone-box'&gt;">
                   <i class="bx bx-phone-call"></i>
                   <h3>Call Me</h3>
-                  <p><a style="color:inherit;" href="tel:+919362657944" class="phone">+91 9362657944</a></p>
+                  <p><a href="tel:+919362657944" class="phone">+91 9362657944</a></p>
                 </div>
               </div>
             </div>
-
           </div>
 
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <form id="contactForm" class="php-email-form">
-
-              <!-- Web3Forms Required Key -->
+          <div class="col-lg-6">
+            <form id="contactForm" class="php-email-form glass-panel" data-build="card" data-agent="css" data-tag="&lt;form id='contactForm'&gt;">
               <input type="hidden" name="access_key" value="c8c0dcd0-b544-46a8-a217-8720aa943c44">
               <input type="hidden" name="subject" value="New Submission from your Portfolio!">
               <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-              <div class="row">
+              <div class="row g-3">
                 <div class="col-md-6 form-group">
                   <input type="text" name="name" class="form-control" placeholder="Your Name" required>
                 </div>
-                <div class="col-md-6 form-group mt-3 mt-md-0">
+                <div class="col-md-6 form-group">
                   <input type="email" class="form-control" name="email" placeholder="Your Email" required>
                 </div>
               </div>
@@ -1260,456 +733,84 @@ document.addEventListener("DOMContentLoaded", function() {
                 <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
               </div>
 
-              <!-- Official Web3Forms hCaptcha Widget -->
               <div class="form-group mt-3 text-center">
                 <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
               </div>
 
-              <!-- Status Message Box -->
-              <div id="formStatus" class="mt-3 text-center"
-                style="display: none; font-weight: bold; padding: 10px; border-radius: 5px;"></div>
+              <div id="formStatus" class="mt-3 text-center" style="display: none; font-weight: 600; padding: 10px; border-radius: 8px;"></div>
 
-              <div class="form-group mt-3">
-                <div class="text-center">
-                  <button type="submit" id="submitBtn">Send Message</button>
-                </div>
+              <div class="form-group mt-3 text-center">
+                <button type="submit" id="submitBtn">Send Message</button>
               </div>
             </form>
-
-            <!-- hCaptcha Script -->
             <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
           </div>
-
         </div>
-
       </div>
-    </section><!-- End Contact Me Section -->
-
-  </main><!-- End #main -->
+    </section>
+  </main>
 
   <!-- ======= Footer ======= -->
   <footer id="footer">
     <div class="container">
-      <div class="footer-top row text-center text-md-start">
-
-        <!-- Brand Info -->
-        <div class="col-lg-4 col-md-6 footer-info mb-4 mb-lg-0">
+      <div class="footer-top row text-center text-md-start g-4">
+        <div class="col-lg-4 col-md-6 footer-info">
           <h3>Taorem Lucky Singh</h3>
           <p>
-            Aspiring Web & Software Developer.<br>
-            Passionate about building fast, modern websites, optimizing digital content, and creating seamless user
-            experiences.
+            Full-Stack Web &amp; AI Engineer.<br>
+            Passionate about building fast, modern websites, AI systems, and seamless user experiences.
           </p>
         </div>
 
-        <!-- Quick Links (Mirrors Menu) -->
-        <div class="col-lg-4 col-md-6 footer-links mb-4 mb-lg-0">
+        <div class="col-lg-4 col-md-6 footer-links">
           <h4>Quick Links</h4>
           <ul>
             <li><i class="bi bi-chevron-right"></i> <a href="#hero" class="scrollto">Home</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#about" class="scrollto">About Me</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#resume" class="scrollto">Resume</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="services/" class="scrollto">Services</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#blogs" class="scrollto">Blogs</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#internship-main" class="scrollto">Internship</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#project" class="scrollto">Projects</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#github" class="scrollto">GitHub Repos</a></li>
             <li><i class="bi bi-chevron-right"></i> <a href="#certificate" class="scrollto">Certificates</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#contact" class="scrollto">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Social Links -->
         <div class="col-lg-4 col-md-12 footer-social">
           <h4>Connect With Me</h4>
           <p>Let's build something great together. Feel free to reach out on any of these platforms.</p>
           <div class="social-links mt-3">
             <a href="https://x.com/taorem_lucky" class="x" aria-label="Twitter X">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter-x"
-                viewBox="0 0 16 16">
-                <path
-                  d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
               </svg>
             </a>
-            <a href="https://www.facebook.com/luckytaorem5/" class="facebook" aria-label="Facebook"><i
-                class="bi bi-facebook"></i></a>
-            <a href="https://www.instagram.com/____taorem/" class="instagram" aria-label="Instagram"><i
-                class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/luckytaorem5/" class="facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/____taorem/" class="instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
             <a href="https://github.com/LuckyTaorem" class="github" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/luckytaorem5/" class="linkedin" aria-label="LinkedIn"><i
-                class="bi bi-linkedin"></i></a>
+            <a href="https://www.linkedin.com/in/luckytaorem5/" class="linkedin" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
-
       </div>
-    </div>
 
-    <!-- Copyright -->
-    <div class="container footer-bottom">
-      <div class="copyright">
-        &copy; Copyright <strong><span>Taorem Lucky Singh</span></strong>. All Rights Reserved.
-      </div>
-    </div>
-  </footer><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
-
-  <script>
-    let page = 1;
-    const username = 'LuckyTaorem';
-
-    const CACHE_DURATION = 12 * 60 * 60 * 1000;
-
-    function fetchRepos() {
-      const outputDiv = document.getElementById('output');
-      // Create a unique cache key for each page
-      const cacheKey = `github_repos_${username}_page_${page}`;
-
-      outputDiv.innerHTML = `<div class="col-12 text-center" style="color:var(--text-color)">Loading repositories...</div>`;
-
-      // 1. Check Local Storage first
-      const cachedItem = localStorage.getItem(cacheKey);
-      if (cachedItem) {
-        const { timestamp, data } = JSON.parse(cachedItem);
-
-        // Check if the cache is still fresh (under 24 hours old)
-        if (Date.now() - timestamp < CACHE_DURATION) {
-          console.log("Loading GitHub Repos from Browser Cache!");
-          renderRepos(data);
-          return; // Stop here, no API call needed!
-        }
-      }
-
-      // 2. If no cache or cache is expired, make the API call
-      fetch(`https://api.github.com/users/${username}/repos?page=${page}&per_page=6&sort=created&direction=desc`)
-        .then(response => {
-          if (response.status === 403 || response.status === 429) {
-            throw new Error('GitHub API Rate Limit Exceeded.');
-          }
-          if (!response.ok) throw new Error('Network response was not ok');
-          return response.json();
-        })
-        .then(data => {
-          // Secondary sort
-          data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-          // 3. Save the fresh data and current time to Local Storage
-          localStorage.setItem(cacheKey, JSON.stringify({
-            timestamp: Date.now(),
-            data: data
-          }));
-
-          renderRepos(data);
-        })
-        .catch(error => {
-          console.error(error);
-          // 4. SMART FALLBACK: If API fails (e.g., rate limit), but we have old cache, show it!
-          if (cachedItem) {
-            console.log("API failed. Falling back to expired cache.");
-            const { data } = JSON.parse(cachedItem);
-            renderRepos(data);
-          } else {
-            outputDiv.innerHTML = `<p class="text-center" style="color:red">Error loading repositories: ${error.message}</p>`;
-          }
-        });
-    }
-
-    // I separated the rendering logic into its own function to keep things clean
-    function renderRepos(data) {
-      const outputDiv = document.getElementById('output');
-      let output = '';
-
-      data.forEach(repo => {
-        const description = repo.description ? repo.description : "No description provided for this repository.";
-        const language = repo.language ? repo.language : "Code";
-
-        output += `
-        <div class="col-lg-4 col-md-6 col-sm-12 mb-4" data-aos="fade-up">
-            <div class="repo-card">
-                <div class="repo-header">
-                    <h5 class="repo-title">${repo.name}</h5>
-                    <i class="bi bi-github" style="font-size: 1.2rem; color: var(--text-color);"></i>
-                </div>
-                
-                <p class="repo-description">${description}</p>
-                
-                <div class="repo-meta">
-                    <div class="meta-item">
-                        <span class="language-dot"></span>
-                        <span>${language}</span>
-                    </div>
-                    <div class="meta-item" title="Stars">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
-                        </svg>
-                        <span>${repo.stargazers_count}</span>
-                    </div>
-                    <div class="meta-item" title="Forks">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M10 0a2 2 0 1 1-4 0V4a2 2 0 1 1 4 0V0zM6.5 6a1.5 1.5 0 0 0-1.06 2.56V13H3V9.5a.5.5 0 0 0-1 0V13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5a.5.5 0 0 0-1 0V13H9.56A1.5 1.5 0 0 0 8.5 6h-2z"/>
-                        </svg>
-                        <span>${repo.forks_count}</span>
-                    </div>
-                    
-                    <a href="${repo.html_url}" target="_blank" class="repo-link-btn">
-                        View <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-left:4px; margin-bottom:2px;"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/></svg>
-                    </a>
-                </div>
-            </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; Copyright <strong><span>Taorem Lucky Singh</span></strong>. All Rights Reserved.
         </div>
-        `;
-      });
+      </div>
+    </div>
+  </footer>
 
-      outputDiv.innerHTML = output;
+  <!-- Back to Top -->
+  <a href="#hero" class="back-to-top scrollto d-flex align-items-center justify-content-center" aria-label="Back to Top">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
 
-      document.getElementById('pagination').innerHTML = `
-        <li class="page-item ${page === 1 ? 'disabled' : ''}"><a class="page-link" href="#" id="prev">Previous</a></li>
-        <li class="page-item disabled"><a class="page-link" href="#">${page}</a></li>
-        <li class="page-item ${data.length < 6 ? 'disabled' : ''}"><a class="page-link" href="#" id="next">Next</a></li>
-    `;
-    }
-
-    // Pagination Click Event
-    document.getElementById('pagination').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (e.target.id === 'prev' && page > 1) {
-        page--;
-        fetchRepos();
-      } else if (e.target.id === 'next') {
-        page++;
-        fetchRepos();
-      }
-    });
-
-    // Initialize
-    fetchRepos();
-  </script>
-
-  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter.js"></script>
-
-  <script src="assets/js/main.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "name": "Taorem Lucky Singh",
-      "alternateName": ["Lucky Taorem", "Lucky Singh", "Taorem"],
-      "url": "https://luckytaorem.github.io",
-      "image": "https://luckytaorem.github.io/assets/img/lucky.webp",
-      "jobTitle": "WordPress Developer",
-      "hasOccupation": [
-        {
-          "@type": "Occupation",
-          "name": "WordPress Developer",
-          "description": "Managed ForceFriction AI’s WordPress infrastructure, optimized UX, and integrated global payment gateways like PayPal and Razorpay.",
-          "location": {
-            "@type": "Place",
-            "name": "Force Friction AI",
-            "url": "https://forcefriction.com"
-          }
-        },
-        {
-          "@type": "Occupation",
-          "name": "SEO Intern",
-          "description": "Conducted site audits, backlink outreach, and GMB optimization at 7 Star MedTech, boosting traffic and search performance.",
-          "location": {
-            "@type": "Place",
-            "name": "7 Star MedTech Pvt. Ltd",
-            "url": "https://7starmedtech.in"
-          }
-        }
-      ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Force Friction AI",
-        "url": "https://forcefriction.com"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Lovely Professional University",
-        "url": "https://www.lpu.in"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/luckytaorem5/",
-        "https://github.com/LuckyTaorem",
-        "https://www.instagram.com/____taorem",
-        "https://www.facebook.com/luckytaorem5",
-        "https://x.com/taorem_lucky"
-      ],
-      "knowsAbout": [
-        "WordPress", "Web Development", "SEO", "JavaScript", "Elementor", "Hosting", "HTML", "CSS", "PHP", "Payment Gateway Integration"
-      ],
-      "description": "I'm a WordPress Developer and SEO enthusiast passionate about building fast, discoverable websites. With experience at ForceFriction AI and 7 Star MedTech, I blend technical precision with user-centric design.",
-      "birthPlace": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Imphal",
-          "addressRegion": "Manipur",
-          "addressCountry": "India"
-        }
-      }
-    },
-    {
-      "@type": "WebSite",
-      "name": "Lucky Taorem Portfolio",
-      "url": "https://luckytaorem.github.io",
-      "creator": {
-        "@type": "Person",
-        "name": "Taorem Lucky Singh"
-      },
-      "description": "Portfolio of Taorem Lucky Singh showcasing web projects, resume, certifications, and design tools built around discoverability and performance."
-    },
-    {
-      "@type": "WebPage",
-      "name": "Autofiller Project",
-      "url": "https://luckytaorem.github.io/projects/autofiller",
-      "description": "Autofiller is a browser-based form automation tool designed to streamline repetitive input tasks using JavaScript and local storage. Built for speed, privacy, and accessibility."
-    },
-    {
-      "@type": "WebPage",
-      "name": "Chidora",
-      "url": "https://luckytaorem.github.io/chidora",
-      "description": "Chidora is a creative web experience blending animation, storytelling, and interactive design. Built with HTML5 canvas and custom JavaScript logic."
-    },
-    {
-      "@type": "WebPage",
-      "name": "Chidora Garden",
-      "url": "https://luckytaorem.github.io/chidora-garden",
-      "description": "Chidora Garden is a visual playground of generative art and ambient interactions. Explore a digital garden crafted with CSS animations and JavaScript particles."
-    }
-  ]
-}
-</script>
-
-  <script>
-    document.getElementById('contactForm').addEventListener('submit', async function (e) {
-      e.preventDefault(); // Stop the default page reload
-
-      const form = e.target;
-      const submitBtn = document.getElementById('submitBtn');
-      const statusBox = document.getElementById('formStatus');
-
-      // Check if hCaptcha is checked before sending
-      const hcaptchaVal = form.querySelector('[name=h-captcha-response]').value;
-      if (hcaptchaVal === "") {
-        statusBox.style.display = 'block';
-        statusBox.innerText = "Please complete the captcha to prove you are human.";
-        statusBox.style.color = '#ef4444';
-        statusBox.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
-        return; // Stop the script here
-      }
-
-      const formData = new FormData(form);
-
-      // 🔥 THE FIX: Delete the legacy reCAPTCHA field hCaptcha auto-generates 
-      // so Web3Forms doesn't mistakenly trigger the Pro account block.
-      formData.delete('g-recaptcha-response');
-
-      // Update UI to show loading state
-      submitBtn.innerText = 'Sending...';
-      submitBtn.disabled = true;
-      statusBox.style.display = 'none'; // Hide previous messages
-
-      try {
-        // Send the AJAX request to Web3Forms
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData
-        });
-
-        const result = await response.json();
-
-        // Handle the JSON response
-        statusBox.style.display = 'block';
-
-        if (response.status === 200) {
-          // Success State
-          statusBox.innerText = "Your message has been sent successfully!";
-          statusBox.style.color = '#10b981';
-          statusBox.style.backgroundColor = 'rgba(16, 185, 129, 0.1)';
-          form.reset(); // Clear the form inputs
-
-          // Reset the hCaptcha widget
-          if (typeof hcaptcha !== 'undefined') {
-            hcaptcha.reset();
-          }
-
-        } else {
-          // Server Error State
-          console.error("Web3Forms Error:", result);
-          statusBox.innerText = result.message || "Something went wrong.";
-          statusBox.style.color = '#ef4444';
-          statusBox.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
-        }
-
-      } catch (error) {
-        // Network Error State
-        console.error('AJAX Error:', error);
-        statusBox.style.display = 'block';
-        statusBox.innerText = 'A network error occurred. Please check your connection and try again.';
-        statusBox.style.color = '#ef4444';
-        statusBox.style.backgroundColor = 'rgba(239, 68, 68, 0.1)';
-      } finally {
-        // Restore the button state
-        submitBtn.innerText = 'Send Message';
-        submitBtn.disabled = false;
-
-        // Automatically hide the success message after 5 seconds
-        setTimeout(() => {
-          if (statusBox.style.color === 'rgb(16, 185, 129)') {
-            statusBox.style.display = 'none';
-          }
-        }, 5000);
-      }
-    });
-
-    var typed = new Typed('.typed-text', {
-      strings: [
-        'an Aspiring Web Developer.',
-        'an SEO Specialist.',
-        'a WordPress Expert.',
-        'a Java Programmer.',
-        'AI Engineer.'
-      ],
-      typeSpeed: 60,      // Slightly slower for readability
-      backSpeed: 40,      // Faster backspacing looks snappier
-      backDelay: 2000,    // Pause before deleting
-      startDelay: 1000,   // Wait 1 second before starting
-      loop: true,
-      smartBackspace: true, // Only backspace what's different
-      showCursor: true,   // Show the blinking cursor
-      cursorChar: '|'
-    });
-  </script>
-
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    // Initialize AOS
-    document.addEventListener('DOMContentLoaded', () => {
-      AOS.init({
-        duration: 800, // Animation lasts 0.8s
-        easing: 'ease-in-out',
-        once: true, // Animations happen only once while scrolling down
-        mirror: false
-      });
-    });
-  </script>
-
-  <!-- Ask My AI Widget -->
+  <!-- ======= Ask My AI Widget (Lucky's Assistant) ======= -->
   <div class="ai-chat-wrapper">
     <button id="ai-chat-btn" class="ai-chat-btn" aria-label="Ask My AI">
-      <i class="bi bi-robot" style="font-size: 1.3rem;"></i>
+      <i class="bi bi-robot"></i>
       <span class="ai-btn-text">Ask Me!</span>
     </button>
 
@@ -1720,7 +821,6 @@ document.addEventListener("DOMContentLoaded", function() {
             <i class="bi bi-robot"></i>
             <span class="status-dot"></span>
           </div>
-
           <div class="chat-info">
             <h4>Lucky's Assistant</h4>
             <span>Online</span>
@@ -1732,12 +832,10 @@ document.addEventListener("DOMContentLoaded", function() {
             <button id="header-menu-btn" aria-label="Menu">
               <i class="bi bi-three-dots"></i>
             </button>
-
             <div id="header-dropdown-menu" class="header-dropdown-menu">
               <button id="clear-chat-btn" class="dropdown-item">
                 <i class="bi bi-trash"></i> <span>Clear Chat</span>
               </button>
-
               <button id="menu-close-btn" class="dropdown-item">
                 <i class="bi bi-x-lg"></i> <span>Close Chat</span>
               </button>
@@ -1747,20 +845,16 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
 
       <div id="chat-messages" class="chat-messages">
-        <div class="msg bot-msg">Hi! I'm trained on Lucky's resume. Ask me about his tech stack, WordPress experience,
-          or projects!</div>
+        <div class="msg bot-msg">Hi! I'm trained on Lucky's resume. Ask me about his tech stack, WordPress experience, or projects!</div>
       </div>
 
       <div id="quick-replies-popout" class="quick-replies-popout hidden-popout">
         <button class="quick-reply-btn">What's your tech stack?</button>
         <button class="quick-reply-btn">Show me your projects</button>
         <button class="quick-reply-btn">Download resume</button>
-
         <button class="quick-reply-btn">What is your WordPress experience?</button>
         <button class="quick-reply-btn">Tell me about your AI projects</button>
-
         <button class="quick-reply-btn">How can I contact you?</button>
-
         <button class="quick-reply-btn">What are your hobbies?</button>
       </div>
 
@@ -1775,6 +869,45 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
   </div>
+
+  <!-- Vendor & GSAP Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Revamped Engine -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Taorem Lucky Singh",
+        "alternateName": ["Lucky Taorem", "Lucky Singh", "Taorem"],
+        "url": "https://luckytaorem.github.io",
+        "image": "https://luckytaorem.github.io/assets/img/lucky.webp",
+        "jobTitle": "Full-Stack Web & AI Engineer",
+        "worksFor": { "@type": "Organization", "name": "Force Friction AI", "url": "https://forcefriction.com" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lovely Professional University", "url": "https://www.lpu.in" },
+        "sameAs": [
+          "https://www.linkedin.com/in/luckytaorem5/",
+          "https://github.com/LuckyTaorem",
+          "https://www.instagram.com/____taorem",
+          "https://www.facebook.com/luckytaorem5",
+          "https://x.com/taorem_lucky"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Lucky Taorem Portfolio",
+        "url": "https://luckytaorem.github.io"
+      }
+    ]
+  }
+  </script>
 </body>
 
 </html>
