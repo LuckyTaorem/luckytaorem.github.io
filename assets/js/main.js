@@ -570,24 +570,32 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/^Introduction[\s\S]*?(?:-->|->|==>|=>|&gt;|>|:|—|–|-)\s*/i, "")
             .replace(/^Introduction\s*/i, "")
             .trim();
-          const excerpt = desc.substring(0, 110) + "...";
+          const rawPubDate = el.querySelector("pubDate")?.textContent;
+          const formattedDate = rawPubDate
+            ? new Date(rawPubDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+            : "";
           const slug = link.replace(/\/$/, "").split("/").pop();
-          const imgSrc = `https://ltdeveloperblogs.github.io/images/${slug}.jpg`;
-          const fallback = "https://placehold.co/600x400/141822/00f3ff?text=Tech+Article";
+          const R2_PUBLIC_BASE = "https://pub-22d6125ed05d43f7a54350bee1bae4b3.r2.dev";
+          const rssImgMatch = (el.querySelector("description")?.textContent || "").match(/<img[^>]+src=["']([^"']+)["']/i);
+          const enclosureUrl = el.querySelector("enclosure")?.getAttribute("url") || el.querySelector("media\\:content, content")?.getAttribute("url");
+          const imgSrc = enclosureUrl || (rssImgMatch ? rssImgMatch[1] : `${R2_PUBLIC_BASE}/posts/${slug}.webp`);
+          const r2RootAlt = `${R2_PUBLIC_BASE}/${slug}.webp`;
+          const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23141822'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2300f3ff' font-family='monospace' font-size='22'%3ETech Article%3C/text%3E%3C/svg%3E";
 
           container.insertAdjacentHTML("beforeend", `
             <div class="col-lg-4 col-md-6 col-sm-12">
-              <div class="card h-100" data-build="card" data-agent="${i % 2 === 0 ? "ui" : "css"}" data-tag="&lt;article class='blog-card'&gt;">
-                <a href="${link}" target="_blank" style="display:block;overflow:hidden;">
-                  <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallback}';" class="w-100" alt="${title}" style="height:210px;object-fit:cover;">
+              <div class="card h-100" data-build="card">
+                <a href="${link}" target="_blank" class="blog-thumb-wrap">
+                  <img src="${imgSrc}" loading="lazy" decoding="async" onerror="if(!this.dataset.r2Tried){this.dataset.r2Tried='1';this.src='${r2RootAlt}';}else{this.onerror=null;this.src='${fallback}';}" alt="${title}">
                 </a>
                 <div class="card-body d-flex flex-column p-4">
-                  <h5 class="fw-bold mb-2" style="font-size:1.05rem;">
-                    <a href="${link}" target="_blank" style="color:var(--section-title);">${title}</a>
+                  ${formattedDate ? `<span class="blog-date-pill">${formattedDate}</span>` : ""}
+                  <h5 class="blog-title fw-bold mb-2">
+                    <a href="${link}" target="_blank">${title}</a>
                   </h5>
-                  <p class="mb-4" style="font-size:0.9rem;color:var(--meta-text);">${excerpt}</p>
+                  <p class="blog-excerpt mb-4">${desc}</p>
                   <div class="mt-auto">
-                    <a href="${link}" target="_blank" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="border:1px solid var(--cyan);color:var(--cyan);">Read More</a>
+                    <a href="${link}" target="_blank" class="blog-read-btn">Read Article <i class="bi bi-arrow-right-short"></i></a>
                   </div>
                 </div>
               </div>
@@ -951,320 +959,105 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth <= 768;
-    const isMobile = () => window.innerWidth <= 768;
 
-    const svgLayer     = document.getElementById("agent-laser-svg");
-    const boxesLayer   = document.getElementById("agent-boxes-layer");
-    const cursorsLayer = document.getElementById("agent-cursors-layer");
-    const horizonEl    = document.getElementById("teardown-horizon");
-
-    const hudDot      = document.getElementById("hud-dot");
-    const hudMode     = document.getElementById("hud-mode");
-    const hudLog      = document.getElementById("hud-log");
-    const hudPct      = document.getElementById("hud-pct");
-    const hudNodes    = document.getElementById("hud-nodes");
-    const hudFill     = document.getElementById("hud-bar-fill");
-    const fxToggleBtn = document.getElementById("hud-fx-toggle");
-
-    if (!svgLayer || !boxesLayer || !cursorsLayer) return;
-
-    // 6-Cursor Pool (4 on low-end/mobile for max smoothness)
-    const fullPalette = ["#00f3ff", "#ffb727", "#7000ff", "#10b981", "#f43f5e", "#38bdf8"];
-    const palette = isLowEnd ? fullPalette.slice(0, 4) : fullPalette;
-    const SVG_NS = "http://www.w3.org/2000/svg";
-
-    const agents = palette.map((color, idx) => {
-      const cursorEl = document.createElement("div");
-      cursorEl.className = "ai-cursor";
-      cursorEl.innerHTML = `
-        <svg width="19" height="22" viewBox="0 0 18 22" fill="none">
-          <path d="M1.5 1.5L16.2 10.6L9.4 12.1L6.1 19.2L1.5 1.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round" />
-        </svg>
-        <span class="cursor-pulse" style="border:1.5px solid ${color};"></span>
-      `;
-      cursorsLayer.appendChild(cursorEl);
-
-      const boxEl = document.createElement("div");
-      boxEl.className = "agent-bbox";
-      boxEl.style.borderColor = color;
-      boxEl.style.boxShadow = "none";
-      boxEl.innerHTML = `
-        <span class="bbox-handle tl" style="background:${color};"></span>
-        <span class="bbox-handle tr" style="background:${color};"></span>
-        <span class="bbox-handle bl" style="background:${color};"></span>
-        <span class="bbox-handle br" style="background:${color};"></span>
-        <span class="bbox-dim" style="color:${color};border-color:${color};">0×0</span>
-      `;
-      boxesLayer.appendChild(boxEl);
-
-      const hLine = document.createElementNS(SVG_NS, "line");
-      const vLine = document.createElementNS(SVG_NS, "line");
-      [hLine, vLine].forEach((ln) => {
-        ln.setAttribute("class", "laser-line");
-        ln.style.stroke = color;
-        svgLayer.appendChild(ln);
-      });
-
-      gsap.set(cursorEl, { x: (idx + 1) * 90, y: 120, opacity: 0, force3D: true });
-      gsap.set(boxEl, { opacity: 0, force3D: true });
-
-      return {
-        color,
-        cursorEl,
-        boxEl,
-        dimEl: boxEl.querySelector(".bbox-dim"),
-        hLine,
-        vLine,
-        busy: false,
-        idleTimer: null
-      };
-    });
+    const horizonEl = document.getElementById("teardown-horizon");
 
     let fxEnabled = !reducedMotion;
     let prevScrollY = window.scrollY;
     let scrollVelocity = 0;
     let scrollDir = "down";
     let horizonTimer = null;
-    let hudRaf = false;
-    let rrIndex = 0;
 
-    function getFreeAgent() {
-      const free = agents.find((a) => !a.busy);
-      if (free) return free;
-      return agents[rrIndex++ % agents.length];
-    }
+    // Zero-reflow fast typing reveal (elements stay loaded at full height)
+    function typeElementText(container) {
+      if (!container) return;
+      const fastScroll = window.__isNavScrolling || scrollVelocity > 95;
 
-    function hideAgent(agent) {
-      agent.busy = false;
-      agent.targetEl = null;
-      gsap.to(agent.cursorEl, { opacity: 0, duration: 0.28, overwrite: "auto" });
-      gsap.to(agent.boxEl, { opacity: 0, duration: 0.2, overwrite: "auto" });
-      gsap.to([agent.hLine, agent.vLine], { opacity: 0, duration: 0.2, overwrite: "auto" });
-    }
+      const headings = container.querySelectorAll("h2, h3, h4, h5, h5 > a");
+      headings.forEach((node) => {
+        if (node.children.length > 0) return;
+        const raw = node.dataset.fullText !== undefined ? node.dataset.fullText : node.textContent;
+        if (!raw || !raw.trim()) return;
+        if (node.dataset.fullText === undefined) node.dataset.fullText = raw;
 
-    function parkAllIdle() {
-      agents.forEach((a) => {
-        clearTimeout(a.idleTimer);
-        hideAgent(a);
-      });
-    }
-
-    // Track real user pointer so AI cursors dodge out of your way when you hover nearby
-    const realMouse = { x: -999, y: -999 };
-    window.addEventListener("mousemove", (e) => {
-      realMouse.x = e.clientX;
-      realMouse.y = e.clientY;
-    }, { passive: true });
-
-    // Screen-Wide Takeover Patrol: cursors roam across ALL visible elements to align, resize & polish
-    const actions = ["ALIGN ✓", "GRID OK", "STYLE ✓", "SYNC ✓", "OPTIMIZE"];
-    let patrolIndex = 0;
-
-    function runScreenTakeoverStep() {
-      if (!fxEnabled || document.hidden || window.__isNavScrolling || scrollVelocity > 55) return;
-
-      // Gather all currently visible elements across the entire viewport (including hero & center cards)
-      const candidates = [...activeNodesSet].filter((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 40 && r.height > 28 && r.top > 68 && r.bottom < window.innerHeight - 24;
-      });
-      if (!candidates.length) return;
-
-      // Pick a free cursor and assign it a visible element nobody else is currently working on
-      const freeAgents = agents.filter((a) => !a.busy);
-      if (!freeAgents.length) return;
-
-      const agent = freeAgents[patrolIndex % freeAgents.length];
-      patrolIndex++;
-
-      const occupied = new Set(agents.map((a) => a.targetEl).filter(Boolean));
-      const available = candidates.filter((el) => !occupied.has(el));
-      const target = (available.length ? available : candidates)[Math.floor(Math.random() * (available.length || candidates.length))];
-      if (!target) return;
-
-      const r = target.getBoundingClientRect();
-      // Pick one of the 4 corners or edges so cursors work across the whole screen
-      const corner = patrolIndex % 4;
-      let destX = corner === 0 ? r.left + 12 : corner === 1 ? r.right - 14 : corner === 2 ? r.right - 14 : r.left + 12;
-      let destY = corner < 2 ? r.top + 12 : r.bottom - 14;
-      destX = Math.max(14, Math.min(window.innerWidth - 26, destX));
-      destY = Math.max(68, Math.min(window.innerHeight - 30, destY));
-
-      // Dodge if too close to the user's real cursor
-      if (Math.hypot(destX - realMouse.x, destY - realMouse.y) < 95) return;
-
-      agent.busy = true;
-      agent.targetEl = target;
-      const col = document.body.classList.contains("light-mode") && agent.color === "#00f3ff" ? "#0284c7" : agent.color;
-
-      gsap.to(agent.cursorEl, {
-        x: destX,
-        y: destY,
-        opacity: 0.95,
-        duration: isLowEnd ? 0.52 : 0.62,
-        ease: "power2.inOut",
-        force3D: true,
-        overwrite: "auto",
-        onComplete: () => {
-          if (!fxEnabled || !agent.targetEl) { agent.busy = false; return; }
-          const nr = target.getBoundingClientRect();
-          if (nr.top > window.innerHeight || nr.bottom < 0) {
-            agent.busy = false;
-            agent.targetEl = null;
-            return;
-          }
-
-          // Click & flash exact-fit bounding box + subtle micro-nudge snap
-          agent.cursorEl.classList.add("clicking");
-          setTimeout(() => agent.cursorEl.classList.remove("clicking"), 160);
-
-          agent.boxEl.style.borderColor = col;
-          if (agent.dimEl) {
-            agent.dimEl.textContent = actions[patrolIndex % actions.length];
-            agent.dimEl.style.color = col;
-          }
-          gsap.fromTo(agent.boxEl,
-            { x: nr.left, y: nr.top, width: target.offsetWidth || nr.width, height: target.offsetHeight || nr.height, opacity: 0.78, force3D: true },
-            { opacity: 0, duration: 0.42, delay: 0.16, ease: "power2.out" }
-          );
-
-          if (!isLowEnd) {
-            agent.hLine.setAttribute("x1", 0);
-            agent.hLine.setAttribute("y1", nr.top);
-            agent.hLine.setAttribute("x2", window.innerWidth);
-            agent.hLine.setAttribute("y2", nr.top);
-            agent.hLine.style.stroke = col;
-            gsap.fromTo(agent.hLine, { opacity: 0.32 }, { opacity: 0, duration: 0.4 });
-          }
-
-          setTimeout(() => {
-            agent.busy = false;
-            agent.targetEl = null;
-          }, 260);
+        if (node._typeTween) node._typeTween.kill();
+        if (fastScroll) {
+          node.textContent = raw;
+          node.style.minHeight = "";
+          return;
         }
+
+        const lockedH = node.offsetHeight;
+        if (lockedH) node.style.minHeight = `${lockedH}px`;
+        const state = { p: 0.2 };
+        node._typeTween = gsap.to(state, {
+          p: 1,
+          duration: 0.14,
+          ease: "power1.out",
+          onUpdate: () => {
+            node.textContent = raw.slice(0, Math.ceil(raw.length * state.p));
+          },
+          onComplete: () => {
+            node.textContent = raw;
+            node.style.minHeight = "";
+            node._typeTween = null;
+          }
+        });
+      });
+
+      const bodies = container.querySelectorAll("p, .description, .repo-description");
+      bodies.forEach((node) => {
+        gsap.killTweensOf(node);
+        if (fastScroll) {
+          gsap.set(node, { clearProps: "clipPath" });
+          return;
+        }
+        gsap.fromTo(node,
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.18, ease: "power2.out", clearProps: "clipPath" }
+        );
       });
     }
 
-    // Dispatch screen-wide cursor takeover continuously (staggered, ultra-lightweight)
-    setInterval(runScreenTakeoverStep, isLowEnd ? 850 : 480);
-
-    // Smooth GPU-only drag-and-snap (zero per-frame layout reads!)
-    function dragBuildElement(el, entryRect) {
-      if (!fxEnabled || !el || el.dataset.animating === "1") return;
-      // If user is flick-scrolling super fast, let CSS handle the snap with zero JS overhead
-      if (window.__isNavScrolling || scrollVelocity > 70) return;
-
-      const agent = getFreeAgent();
-      agent.busy = true;
-      clearTimeout(agent.idleTimer);
-      el.dataset.animating = "1";
-
-      const mobile = isMobile();
-      // Read true unscaled card dimensions so bounding box matches 1:1
-      const trueW = el.offsetWidth || entryRect.width;
-      const trueH = el.offsetHeight || entryRect.height;
-      const liveRect = el.getBoundingClientRect();
-      const finalLeft = liveRect.left + (liveRect.width - trueW) / 2;
-      const finalTop  = liveRect.top + (liveRect.height - trueH) / 2;
-
-      const side = (finalLeft + trueW * 0.5) < window.innerWidth * 0.5 ? -1 : 1;
-      const startX = mobile ? side * 14 : side * 26;
-      const startY = mobile ? 16 : 24;
-      const col = document.body.classList.contains("light-mode") && agent.color === "#00f3ff" ? "#0284c7" : agent.color;
-
-      agent.boxEl.style.borderColor = col;
-      agent.hLine.style.stroke = col;
-      agent.vLine.style.stroke = col;
-      if (agent.dimEl) {
-        agent.dimEl.textContent = `${Math.round(trueW)}×${Math.round(trueH)}px`;
-        agent.dimEl.style.color = col;
+    // Smooth GPU-only staggered entrance animation
+    function animateElementIn(el, dir, staggerIdx = 0) {
+      if (!fxEnabled || !el) return;
+      if (window.__isNavScrolling || scrollVelocity > 95) {
+        gsap.killTweensOf(el);
+        gsap.set(el, { clearProps: "transform,opacity" });
+        typeElementText(el);
+        return;
       }
 
-      // Fire converging particle integration as the element materializes
-      if (typeof window.emitParticleEffect === "function") {
-        window.emitParticleEffect("integrate", { left: finalLeft, top: finalTop, width: trueW, height: trueH }, col);
-      }
+      const startY = dir === "up" ? -22 : 22;
+      const delay = Math.min(staggerIdx, 4) * 0.055;
       el.classList.add("is-dragging");
       gsap.killTweensOf(el);
 
       gsap.fromTo(el,
-        { x: startX, y: startY, scale: 0.96, opacity: 0.72, force3D: true },
+        { y: startY, scale: 0.975, opacity: 0.25, force3D: true },
         {
-          x: 0,
           y: 0,
           scale: 1,
           opacity: 1,
-          duration: mobile ? 0.22 : 0.26,
+          duration: isLowEnd ? 0.28 : 0.38,
+          delay,
           ease: "power3.out",
           force3D: true,
-          onUpdate: function () {
-            const p = 1 - this.progress();
-            const curL = finalLeft + startX * p;
-            const curT = finalTop + startY * p;
-            gsap.set(agent.boxEl, { x: curL, y: curT, width: trueW, height: trueH, opacity: 0.88, force3D: true });
-            gsap.set(agent.cursorEl, {
-              x: Math.max(10, Math.min(window.innerWidth - 26, curL + 12)),
-              y: Math.max(66, Math.min(window.innerHeight - 28, curT + 12)),
-              opacity: 1,
-              force3D: true
-            });
-            if (!isLowEnd) {
-              agent.hLine.setAttribute("x1", 0);
-              agent.hLine.setAttribute("y1", curT);
-              agent.hLine.setAttribute("x2", window.innerWidth);
-              agent.hLine.setAttribute("y2", curT);
-              agent.vLine.setAttribute("x1", curL);
-              agent.vLine.setAttribute("y1", 0);
-              agent.vLine.setAttribute("x2", curL);
-              agent.vLine.setAttribute("y2", window.innerHeight);
-              gsap.set([agent.hLine, agent.vLine], { opacity: 0.35 });
-            }
-          },
+          onStart: () => typeElementText(el),
           onComplete: () => {
-            if (agent.dimEl) agent.dimEl.textContent = "SNAP ✓";
-            agent.cursorEl.classList.add("clicking");
-            setTimeout(() => agent.cursorEl.classList.remove("clicking"), 130);
-
             el.classList.remove("is-dragging");
             gsap.set(el, { clearProps: "transform,opacity" });
-            el.dataset.animating = "0";
-
-            gsap.to([agent.boxEl, agent.hLine, agent.vLine], { opacity: 0, duration: 0.16, delay: 0.05 });
-            agent.busy = false;
-            agent.targetEl = null;
           }
         }
       );
     }
 
-    function flashTeardown(entryRect) {
-      if (!fxEnabled || window.__isNavScrolling || scrollVelocity > 70) return;
-      const agent = getFreeAgent();
-      agent.busy = true;
-      clearTimeout(agent.idleTimer);
-
-      if (horizonEl) {
-        horizonEl.classList.add("active");
-        clearTimeout(horizonTimer);
-        horizonTimer = setTimeout(() => horizonEl.classList.remove("active"), 320);
-      }
-
-      // Fire upward particle disintegration as the element dissolves at the top edge
-      if (typeof window.emitParticleEffect === "function") {
-        window.emitParticleEffect("disintegrate", { left: entryRect.left, top: 68, width: entryRect.width, height: 90 }, "#ff3b6b");
-      }
-      const gx = Math.max(14, Math.min(window.innerWidth - 28, entryRect.left + entryRect.width * 0.5));
-      gsap.set(agent.cursorEl, { x: gx, y: 72, opacity: 1, force3D: true });
-      gsap.to(agent.cursorEl, { y: 54, opacity: 0, duration: 0.28, ease: "power2.in", onComplete: () => { agent.busy = false; } });
-    }
-
-    // Native IntersectionObserver — runs off main thread, zero scroll jank!
     let activeNodesSet = new Set();
     let totalNodesCount = 0;
 
     const buildObserver = new IntersectionObserver((entries) => {
-      let triggered = 0;
-      const maxPerBatch = isLowEnd ? 2 : 3;
+      let staggerIdx = 0;
 
       entries.forEach((entry) => {
         const el = entry.target;
@@ -1285,24 +1078,23 @@ document.addEventListener("DOMContentLoaded", () => {
           if (el.classList.contains("resume-item")) el.classList.add("line-drawn");
           activeNodesSet.add(el);
 
-          if (!wasBuilt && triggered < maxPerBatch) {
-            triggered++;
-            dragBuildElement(el, entry.boundingClientRect);
-          }
+          if (!wasBuilt) animateElementIn(el, scrollDir, staggerIdx++);
         } else {
           activeNodesSet.delete(el);
+          gsap.killTweensOf(el);
+          el.classList.remove("is-dragging");
+          gsap.set(el, { clearProps: "transform,opacity" });
+
           if (entry.boundingClientRect.top < 0) {
-            // Exited out the TOP edge -> Deconstruct smoothly
-            const wasBuilt = el.classList.contains("state-built");
             el.classList.remove("state-built", "state-unbuilt");
             el.classList.add("state-deconstructing");
             if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
-            if (wasBuilt && scrollDir === "down" && triggered < 2) {
-              triggered++;
-              flashTeardown(entry.boundingClientRect);
+            if (horizonEl && scrollDir === "down") {
+              horizonEl.classList.add("active");
+              clearTimeout(horizonTimer);
+              horizonTimer = setTimeout(() => horizonEl.classList.remove("active"), 220);
             }
           } else {
-            // Below bottom edge -> Unbuilt blueprint
             el.classList.remove("state-built", "state-deconstructing");
             el.classList.add("state-unbuilt");
             if (el.classList.contains("resume-item")) el.classList.remove("line-drawn");
@@ -1310,9 +1102,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      if (hudNodes) hudNodes.textContent = `${activeNodesSet.size} / ${totalNodesCount} ACTIVE`;
-    }, {
-      rootMargin: "-6% 0px -8% 0px",
+      }, {
+      rootMargin: "-4% 0px -6% 0px",
       threshold: 0.02
     });
 
@@ -1359,99 +1150,29 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Lightweight HUD Scroll Progress & Velocity Tracker
-    const sectionMeta = [
-      { id: "#hero",            log: "LuckyOS Ready...",                        color: "#7000ff" },
-      { id: "#about",           log: "Profile & Technical Skills",              color: "#00f3ff" },
-      { id: "#resume",          log: "Timeline & Resume Modules",               color: "#ffb727" },
-      { id: "#blogs",           log: "Hugo RSS Blog Feed",                      color: "#38bdf8" },
-      { id: "#internship-main", log: "7Star & Force Friction AI",               color: "#10b981" },
-      { id: "#project",         log: "10 Featured Project Modules",             color: "#00f3ff" },
-      { id: "#github",          log: "GitHub Activity & Repositories",          color: "#ffb727" },
-      { id: "#certificate",     log: "Certifications & Credentials",            color: "#f43f5e" },
-      { id: "#contact",         log: "Contact Pipeline & hCaptcha",             color: "#7000ff" }
-    ];
-
-    function updateHudScroll() {
-      hudRaf = false;
-      const vh = window.innerHeight;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
-      if (hudPct) hudPct.textContent = `${pct}%`;
-      if (hudFill) hudFill.style.width = `${pct}%`;
-
-      let activeSec = sectionMeta[0];
-      for (const sec of sectionMeta) {
-        const sEl = document.querySelector(sec.id);
-        if (sEl && sEl.getBoundingClientRect().top <= vh * 0.55) activeSec = sec;
-      }
-      if (hudLog) hudLog.textContent = activeSec.log;
-      if (hudMode) {
-        hudMode.textContent = scrollDir === "up" && window.scrollY > 120 ? "REBUILD" : "BUILD";
-        hudMode.classList.remove("teardown");
-      }
-      if (hudDot) {
-        hudDot.style.background = activeSec.color;
-        hudDot.style.boxShadow = `0 0 8px ${activeSec.color}`;
-      }
-    }
-
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
       scrollVelocity = Math.abs(y - prevScrollY);
       scrollDir = y >= prevScrollY ? "down" : "up";
       prevScrollY = y;
-      if (!hudRaf) {
-        hudRaf = true;
-        requestAnimationFrame(updateHudScroll);
-      }
     }, { passive: true });
 
-    window.addEventListener("resize", parkAllIdle);
     window.addEventListener("nav-scroll-settled", () => {
       scrollVelocity = 0;
-      updateHudScroll();
     });
 
     window.__fxPaused = !fxEnabled;
 
-    if (fxToggleBtn) {
-      fxToggleBtn.addEventListener("click", () => {
-        fxEnabled = !fxEnabled;
-        window.__fxPaused = !fxEnabled;
-        document.body.classList.toggle("fx-paused", !fxEnabled);
-        fxToggleBtn.classList.toggle("off", !fxEnabled);
-        fxToggleBtn.setAttribute("aria-pressed", String(!fxEnabled));
-        fxToggleBtn.innerHTML = fxEnabled
-          ? `<i class="bi bi-pause-fill"></i> <span>Pause</span>`
-          : `<i class="bi bi-play-fill"></i> <span>Play</span>`;
-
-        if (!fxEnabled) {
-          parkAllIdle();
-          document.querySelectorAll("[data-build]").forEach((el) => {
-            gsap.killTweensOf(el);
-            gsap.set(el, { clearProps: "transform,opacity" });
-            el.classList.remove("state-unbuilt", "state-deconstructing", "is-dragging");
-            el.classList.add("state-built");
-            if (el.classList.contains("resume-item")) el.classList.add("line-drawn");
-          });
-          document.querySelectorAll("hr.build-hr").forEach((hr) => hr.classList.add("hr-drawn"));
-          if (hudMode) hudMode.textContent = "PAUSED";
-          if (hudLog) hudLog.textContent = "Animations paused for reading";
-        } else {
-          updateHudScroll();
-        }
-      });
-    }
-
     ["blog-teasers", "output", "cert-grid"].forEach((id) => {
       const c = document.getElementById(id);
       if (!c) return;
-      new MutationObserver(() => observeAll(c)).observe(c, { childList: true, subtree: true });
+      new MutationObserver(() => {
+        observeAll(c);
+        if (typeof cacheScrollMetrics === "function") cacheScrollMetrics();
+      }).observe(c, { childList: true, subtree: true });
     });
 
     observeAll(document);
-    updateHudScroll();
   })();
 });
 
